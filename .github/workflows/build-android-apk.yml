@@ -90,7 +90,7 @@ jobs:
           EOF
 
       - name: Build ultra-lightweight aarch64 release APK
-        run: npx tauri android build --apk true --target aarch64
+        run: npx tauri android build --apk --target aarch64
 
       - name: Sign APK with your permanent key
         env:
