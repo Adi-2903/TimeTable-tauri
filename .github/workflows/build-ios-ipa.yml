@@ -1,0 +1,45 @@
+name: Build iPhone Unsigned IPA (Tauri v2 iOS)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Rust + aarch64 iOS target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: Generate iOS icons from custom logo
+        run: npx tauri icon src-tauri/icons/icon.png
+
+      - name: Initialize Tauri iOS project
+        run: npx tauri ios init --ci
+
+      - name: Build unsigned iOS app bundle (for AltStore / Sideloadly)
+        run: |
+          npm run build
+          cd src-tauri/gen/apple
+          xcodebuild -scheme TimeTable_iOS -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -r TimeTable-unsigned.ipa Payload
+
+      - name: Upload unsigned iOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TimeTable-iOS-Unsigned-IPA
+          path: src-tauri/gen/apple/TimeTable-unsigned.ipa

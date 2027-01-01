@@ -1,0 +1,25 @@
+{
+  "name": "my-week-6btma",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "node -e \"const f=require('fs');f.mkdirSync('public/vendor',{recursive:true});f.copyFileSync('node_modules/lucide/dist/umd/lucide.min.js','public/vendor/lucide.min.js')\" && tailwindcss -i tailwind.css -o public/vendor/tailwind.css --minify",
+    "dev": "npm run vendor && vite",
+    "build": "npm run vendor && vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0",
+    "@tauri-apps/plugin-notification": "^2.2.0",
+    "@fontsource-variable/inter": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "tailwindcss": "3.4.17",
+    "lucide": "0.460.0"
+  }
+}
