@@ -25,17 +25,17 @@
     }
 
     html.theme-paper {
-      --app-bg: #F7F4EE;
-      --app-surface: #FCFBF7;
-      --app-surface-2: #EFEAE0;
-      --app-border: rgba(68, 55, 42, 0.11);
-      --app-text: #1F1A15;
-      --app-muted: #6B5E51;
-      --app-subtle: #9B8D7E;
+      --app-bg: #F1E6CF;
+      --app-surface: #FAF3E1;
+      --app-surface-2: #E7D9BC;
+      --app-border: rgba(101, 72, 32, 0.22);
+      --app-text: #2B1F10;
+      --app-muted: #6E5636;
+      --app-subtle: #9A805A;
       --card-shadow: 0 2px 10px -2px rgba(68, 55, 42, 0.06);
-      --free-bg: rgba(235, 229, 218, 0.45);
+      --free-bg: rgba(231, 217, 188, 0.55);
       --free-border: rgba(139, 122, 104, 0.32);
-      --lunch-bg: #F6E7CA;
+      --lunch-bg: #F0DAA8;
       --lunch-border: rgba(180, 124, 42, 0.28);
       --lunch-text: #7A4B16;
     }
@@ -153,6 +153,7 @@
       .sim-status-bar,
       .sim-sys-nav { display: none !important; }
       .phone-screen { border-radius: 0; }
+      #appHeader { padding-top: 24px; padding-bottom: 12px; }
     }
 
     /* Elevated Flush-Accent Schedule Card (Matches Clean Native Mobile Style) */
@@ -447,6 +448,43 @@
   <link rel="apple-touch-icon" href="./app-logo.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./vendor/tailwind.css" />
+  <style>
+    /* bottom tabs: rounded highlight behind the selected one */
+    .nav-tab { isolation: isolate; }
+    .nav-tab .nav-indicator { top: 1px; bottom: 1px; height: auto; width: 76px; border-radius: 16px; opacity: .13; z-index: -1; }
+  </style>
+  <style>
+    /* calm, HOME-style finish */
+    #headerDate, #heroScenarioCard .text-\[22px\] { font-family: 'Noto Serif', Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
+    #heroScenarioCard { filter: saturate(.82) brightness(.95); box-shadow: 0 6px 18px -10px rgba(30,25,20,.35) !important; }
+    #heroScenarioCard [class*="blur-"] { display: none; }
+    #liveProgressHost * { box-shadow: none !important; }
+    #liveProgressHost > * { transform: scaleY(.6); }
+    .schedule-card { box-shadow: none; border-radius: 18px; }
+    button[data-open-slot][title] { height: 6px !important; min-height: 0 !important; box-shadow: none !important; border: 0 !important; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button { transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .25s, color .25s, opacity .25s; }
+    button:active { transform: scale(.97); }
+    .nav-tab .nav-indicator:not(.hidden) { animation: pill .28s cubic-bezier(.22,1,.36,1); }
+    @keyframes pill { from { width: 36px; opacity: 0; } }
+    .card-rise { animation-duration: .38s; }
+    body.still .card-rise { animation: none; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+  <style>
+    /* progress bar: fills on open and burns at the leading edge in the subject colour */
+    #heroScenarioCard { --fire: #F26044; }
+    #liveProgressHost div { overflow: visible !important; }
+    #liveProgressHost .live-beacon-ring, #liveProgressHost > div > span { display: none; }
+    #liveProgressHost .live-progress-fill { position: relative; animation: none; transition: width 1s linear; box-shadow: none !important;
+      background: linear-gradient(90deg, rgba(255,255,255,.55), color-mix(in srgb, var(--fire) 30%, #fff) 70%, #fff) !important; }
+    body:not(.still) #liveProgressHost .live-progress-fill { animation: fillIn 1.4s cubic-bezier(.22,1,.36,1); }
+    #liveProgressHost .live-progress-fill::before, #liveProgressHost .live-progress-fill::after { content: ''; position: absolute; top: auto; left: auto; inset-inline-start: auto; bottom: -4px; animation-delay: 0s; opacity: 1; pointer-events: none; transform-origin: 50% 100%; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M13 0C14 7 23 11 23 21c0 6-5 11-11 11S1 27 1 21c0-5 3-8 5-11 0 3 1 5 3 6C8 9 11 5 13 0z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M13 0C14 7 23 11 23 21c0 6-5 11-11 11S1 27 1 21c0-5 3-8 5-11 0 3 1 5 3 6C8 9 11 5 13 0z'/%3E%3C/svg%3E") center/contain no-repeat; }
+    #liveProgressHost .live-progress-fill::before { width: 28px; height: 38px; right: -14px; background: linear-gradient(0deg, #fff 8%, color-mix(in srgb, var(--fire) 35%, #fff) 45%, color-mix(in srgb, var(--fire) 55%, #FFD23F)); animation: flame .38s ease-in-out infinite alternate; }
+    #liveProgressHost .live-progress-fill::after { width: 14px; height: 20px; right: -7px; background: #fff; animation: flame .27s ease-in-out infinite alternate-reverse; }
+    @keyframes fillIn { from { width: 0; } }
+    @keyframes flame { from { transform: skewX(-7deg) scale(.88, .9); } to { transform: skewX(6deg) scale(1.06, 1.14); } }
+  </style>
 </head>
 <body class="fullscreen-mode min-h-screen bg-[#F6F7FA] dark:bg-[#000000] text-slate-900 dark:text-slate-100">
 
@@ -1313,6 +1351,7 @@
     function renderChrome() {
       document.documentElement.classList.toggle('dark', state.theme === 'amoled');
       document.documentElement.classList.toggle('theme-paper', state.theme === 'paper');
+      window.AndroidBars?.set(getComputedStyle(document.documentElement).getPropertyValue('--app-bg').trim(), state.theme !== 'amoled');
       document.body.classList.toggle('fullscreen-mode', state.fullscreen);
       document.getElementById('exitFullscreenBtn').classList.toggle('hidden', !state.fullscreen);
 
@@ -1415,7 +1454,7 @@
     // 5. VIEW 1: REFINED EDITORIAL FIRST PAGE
     // ==============================================
     function renderLiveProgressBar(pct, anim) {
-      const clamped = Math.min(96, Math.max(8, pct));
+      const clamped = Math.min(100, Math.max(2, pct));
 
       if (anim === 'wave') {
         // 1. M3 Expressive Wavy Ripple — calm flowing sine wave up to glowing bead
@@ -1545,10 +1584,11 @@
           </div>`;
       } else if (current) {
         const subj = getSubjectStyle(current.subject);
+        hero.style.setProperty('--fire', subj.color);
         const totalDur = toMins(current.end) - toMins(current.start);
         const elapsed = clk.mins - toMins(current.start) + (state.slowCreep ? state.creepOffset : 0);
         const rem = Math.max(1, Math.round(totalDur - elapsed));
-        const pct = Math.min(98, Math.max(6, Math.round((elapsed / totalDur) * 100)));
+        const pct = Math.min(100, Math.max(0, Math.round((elapsed / totalDur) * 100)));
 
         if (state.theme === 'amoled') {
           hero.style.background = `linear-gradient(135deg, ${subj.color}44 0%, #0D1017 100%)`;
@@ -1577,7 +1617,7 @@
             </div>
 
             <!-- Dynamic Selectable Live Progress Bar -->
-            <div id="liveProgressHost">${renderLiveProgressBar(pct, state.progressAnim)}</div>
+            <div id="liveProgressHost">${renderLiveProgressBar(pct, 'fire')}</div>
 
             <div class="mt-3.5 pt-2.5 border-t border-white/18 flex items-center justify-between text-[11.5px] font-medium text-white/90">
               <span>${next ? `Next: ${esc(getSubjectStyle(next.subject).label)} · ${fmt12(next.start)} (${esc(next.room)})` : 'Final session of the day'}</span>
@@ -1671,7 +1711,7 @@
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">Day Complete</span>
           <div class="text-[22px] font-bold tracking-tight leading-tight mt-3">${todaySlots.length} of ${todaySlots.length} done</div>
           <div class="mt-3.5 pt-2.5 border-t border-white/12 text-[11.5px] font-medium text-white/80">
-            Tomorrow (${DAY_FULL[tomDay]}): ${esc(tLbl)} · ${tomFirst ? fmt12(tomFirst.start) : '07:45'} (${tomFirst ? esc(tomFirst.room) : 'W405'})
+            ${clk.day === 'FRI' ? 'Next' : 'Tomorrow'} (${DAY_FULL[tomDay]}): ${esc(tLbl)} · ${tomFirst ? fmt12(tomFirst.start) : '07:45'} (${tomFirst ? esc(tomFirst.room) : 'W405'})
           </div>`;
       }
 
@@ -2659,6 +2699,9 @@
     }
 
     function renderAll() {
+      const viewKey = state.view + state.day;
+      document.body.classList.toggle('still', viewKey === window.lastViewKey);
+      window.lastViewKey = viewKey;
       renderChrome();
       renderStatusLiveChip();
       if (state.view === 'today') renderToday();
@@ -3078,6 +3121,21 @@
       if (e.key === 'Escape') ['classSheet', 'subjectCustomizerSheet', 'batchSheet', 'manageEditsSheet', 'notifSettingsSheet', 'notifShadeOverlay', 'lockScreenOverlay', 'headsUpOverlay'].forEach(id => document.getElementById(id).classList.add('hidden'));
     });
 
+    // Live clock: redraw when the minute or date changes, and on returning to the app
+    const today = () => { const d = getActiveClock().day; return DAYS.includes(d) ? d : 'MON'; };
+    let lastDate = new Date().toDateString(), lastMinute = Math.floor(Date.now() / 60000);
+    function tick() {
+      const date = new Date().toDateString(), minute = Math.floor(Date.now() / 60000);
+      if (minute === lastMinute && date === lastDate) return;
+      if (date !== lastDate) state.day = today();
+      lastDate = date;
+      lastMinute = minute;
+      renderAll();
+    }
+    setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+    state.day = today();
     renderAll();
   </script>
   <script type="module" src="/src/native-bridge.ts"></script>

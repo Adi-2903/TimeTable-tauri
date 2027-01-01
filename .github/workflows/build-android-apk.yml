@@ -39,11 +39,11 @@ jobs:
       - name: Install npm dependencies
         run: npm install
 
-      - name: Generate Android adaptive icons from custom logo
-        run: npx tauri icon src-tauri/icons/icon.png
-
       - name: Initialize Tauri Android project
         run: npx tauri android init --ci
+
+      - name: Generate Android adaptive icons from custom logo
+        run: npx tauri icon src-tauri/icons/icon.png
 
       - name: Inject gentle_chime.wav, Android 16 LiveUpdateHelper.kt & APK size compression
         run: |
@@ -86,7 +86,29 @@ jobs:
                 v.setPadding(b.left, b.top, b.right, b.bottom)
                 androidx.core.view.WindowInsetsCompat.CONSUMED
               }'''
-          open(a, 'w').write(k.replace(key, key + add))
+          k = k.replace(key, key + add)
+
+          # let the page colour the system bars to match its theme
+          bars = '''
+            override fun onWebViewCreate(webView: android.webkit.WebView) {
+              webView.addJavascriptInterface(object {
+                @android.webkit.JavascriptInterface
+                fun set(hex: String, light: Boolean) {
+                  runOnUiThread {
+                    findViewById<android.view.View>(android.R.id.content)
+                      .setBackgroundColor(android.graphics.Color.parseColor(hex))
+                    if (android.os.Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
+                    val c = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+                    c.isAppearanceLightStatusBars = light
+                    c.isAppearanceLightNavigationBars = light
+                  }
+                }
+              }, "AndroidBars")
+            }
+          '''
+          end = k.rstrip()
+          assert end.endswith('}'), 'MainActivity template changed'
+          open(a, 'w').write(end[:-1] + bars + '}' + chr(10))
           EOF
 
       - name: Build ultra-lightweight aarch64 release APK
