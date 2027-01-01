@@ -3,6 +3,9 @@ import {
   isPermissionGranted,
   requestPermission,
   sendNotification,
+  pending,
+  cancel,
+  Schedule,
   createChannel,
   Importance,
   Visibility,
@@ -20,6 +23,28 @@ async function initNativeNotifications() {
       granted = (await requestPermission()) === 'granted';
     }
     if (!granted) return;
+
+    // Real reminders: the page builds the list, Android alarms fire them even when the app is closed
+    const w = window as any;
+    w.__sendNativeTestNotification = (title: string, body: string) =>
+      sendNotification({ title, body, channelId: 'homework_alerts' });
+
+    let queue = Promise.resolve();
+    w.__syncReminders = () => {
+      queue = queue.then(async () => {
+        const old = await pending();
+        if (old.length) await cancel(old.map((n) => n.id));
+        for (const r of w.__reminderList?.() ?? []) {
+          await sendNotification({
+            id: r.id,
+            title: r.title,
+            body: r.body,
+            channelId: r.channelId,
+            schedule: Schedule.at(new Date(r.at), false, true)
+          });
+        }
+      }).catch((e) => console.warn('Reminder sync failed:', e));
+    };
 
     // 1. High-priority Before-Class Homework channel with custom gentle_chime.wav
     await createChannel({
@@ -41,6 +66,8 @@ async function initNativeNotifications() {
       visibility: Visibility.Public,
       sound: 'gentle_chime'
     });
+
+    w.__syncReminders();
 
     // 3. Silent Carryover & Free-Window channel (never buzzes)
     await createChannel({
@@ -95,19 +122,10 @@ async function initNativeNotifications() {
           raw.tasks = tasks;
           localStorage.setItem(key, JSON.stringify(raw));
           window.location.reload();
-        } catch (_) {}
+        } catch (_) { }
       }
     });
 
-    // Expose helper so UI Settings "Test" buttons fire real Android notifications when installed as APK
-    (window as any).__sendNativeTestNotification = async (title: string, body: string, channelId = 'homework_alerts') => {
-      await sendNotification({
-        title,
-        body,
-        channelId,
-        actionTypeId: channelId === 'homework_alerts' ? 'homework_actions' : 'quick_note_reply'
-      });
-    };
   } catch (err) {
     console.warn('Native notification bridge init skipped:', err);
   }
@@ -119,7 +137,7 @@ initNativeNotifications();
 if (!isTauri && typeof window !== 'undefined') {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(() => { });
     });
   }
   (window as any).__sendNativeTestNotification = async (title: string, body: string) => {

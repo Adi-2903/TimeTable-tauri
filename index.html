@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -56,19 +57,39 @@
       --lunch-text: #FCD34D;
     }
 
-    html, body {
+    html,
+    body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .app-surface { background-color: var(--app-surface); border-color: var(--app-border); }
-    .app-surface-2 { background-color: var(--app-surface-2); }
-    .app-muted { color: var(--app-muted); }
-    .app-subtle { color: var(--app-subtle); }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .app-surface {
+      background-color: var(--app-surface);
+      border-color: var(--app-border);
+    }
+
+    .app-surface-2 {
+      background-color: var(--app-surface-2);
+    }
+
+    .app-muted {
+      color: var(--app-muted);
+    }
+
+    .app-subtle {
+      color: var(--app-subtle);
+    }
 
     /* Hardware Phone Frame Shell (Desktop Preview) */
     .phone-chassis {
@@ -81,9 +102,10 @@
       background: linear-gradient(145deg, #27272A 0%, #09090B 50%, #18181B 100%);
       box-shadow:
         0 32px 72px -15px rgba(15, 23, 42, 0.45),
-        0 0 0 1px rgba(255,255,255,0.14) inset,
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset,
         0 0 0 2px #09090B;
     }
+
     .phone-chassis::before {
       content: '';
       position: absolute;
@@ -94,6 +116,7 @@
       border-radius: 0 3px 3px 0;
       background: #27272A;
     }
+
     .phone-chassis::after {
       content: '';
       position: absolute;
@@ -118,8 +141,15 @@
     }
 
     /* Fullscreen / Real-Phone Mode */
-    body.fullscreen-mode .preview-dock { display: none !important; }
-    body.fullscreen-mode .stage-wrap { padding: 0 !important; background: transparent !important; }
+    body.fullscreen-mode .preview-dock {
+      display: none !important;
+    }
+
+    body.fullscreen-mode .stage-wrap {
+      padding: 0 !important;
+      background: transparent !important;
+    }
+
     body.fullscreen-mode .phone-chassis {
       width: 100%;
       max-width: 520px;
@@ -130,15 +160,29 @@
       background: none;
       box-shadow: none;
     }
+
     body.fullscreen-mode .phone-chassis::before,
     body.fullscreen-mode .phone-chassis::after,
     body.fullscreen-mode .sim-status-bar,
-    body.fullscreen-mode .sim-sys-nav { display: none !important; }
-    body.fullscreen-mode .phone-screen { border-radius: 0; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    body.fullscreen-mode .sim-sys-nav {
+      display: none !important;
+    }
+
+    body.fullscreen-mode .phone-screen {
+      border-radius: 0;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
     @media (max-width: 640px) {
-      .preview-dock { display: none !important; }
-      .stage-wrap { padding: 0 !important; }
+      .preview-dock {
+        display: none !important;
+      }
+
+      .stage-wrap {
+        padding: 0 !important;
+      }
+
       .phone-chassis {
         width: 100%;
         height: 100dvh;
@@ -148,12 +192,22 @@
         background: none;
         box-shadow: none;
       }
+
       .phone-chassis::before,
       .phone-chassis::after,
       .sim-status-bar,
-      .sim-sys-nav { display: none !important; }
-      .phone-screen { border-radius: 0; }
-      #appHeader { padding-top: 24px; padding-bottom: 12px; }
+      .sim-sys-nav {
+        display: none !important;
+      }
+
+      .phone-screen {
+        border-radius: 0;
+      }
+
+      #appHeader {
+        padding-top: 24px;
+        padding-bottom: 12px;
+      }
     }
 
     /* Elevated Flush-Accent Schedule Card (Matches Clean Native Mobile Style) */
@@ -165,6 +219,7 @@
       border: 1px solid var(--app-border);
       box-shadow: var(--card-shadow);
     }
+
     .schedule-card .edge-strip {
       position: absolute;
       left: 0;
@@ -180,16 +235,19 @@
       grid-template-rows: repeat(4, 52px);
       gap: 4px;
     }
+
     .week-day-headers {
       display: grid;
       grid-template-columns: 31px repeat(5, minmax(0, 1fr));
       gap: 4px;
     }
+
     .free-cell {
       background: var(--free-bg);
       border: 1px dashed var(--free-border);
       border-radius: 11px;
     }
+
     .lunch-strip {
       background: var(--lunch-bg);
       border: 1px solid var(--lunch-border);
@@ -197,45 +255,104 @@
     }
 
     @keyframes sheetUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
+
     @keyframes progressSheen {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(240%); }
+      0% {
+        transform: translateX(-120%);
+      }
+
+      100% {
+        transform: translateX(240%);
+      }
     }
+
     @keyframes beaconPulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.75; }
-      50% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.75;
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(2.2);
+        opacity: 0;
+      }
     }
+
     @keyframes heroSheen {
-      0%, 100% { opacity: 0.22; transform: translateX(-8%) scale(1); }
-      50% { opacity: 0.42; transform: translateX(8%) scale(1.06); }
+
+      0%,
+      100% {
+        opacity: 0.22;
+        transform: translateX(-8%) scale(1);
+      }
+
+      50% {
+        opacity: 0.42;
+        transform: translateX(8%) scale(1.06);
+      }
     }
+
     @keyframes cardRise {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    .animate-sheet { animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
-    .animate-fade { animation: fadeIn 0.14s ease-out; }
-    .card-rise { animation: cardRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .animate-sheet {
+      animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .animate-fade {
+      animation: fadeIn 0.14s ease-out;
+    }
+
+    .card-rise {
+      animation: cardRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     .live-progress-fill {
       position: relative;
       overflow: hidden;
       transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     .live-progress-fill::after {
       content: '';
       position: absolute;
       inset: 0;
       width: 45%;
-      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.95) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.95) 50%, transparent 100%);
       animation: progressSheen 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
+
     .live-beacon-ring {
       position: absolute;
       top: 50%;
@@ -246,6 +363,7 @@
       animation: beaconPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       pointer-events: none;
     }
+
     .hero-ambient-glow {
       position: absolute;
       top: -40%;
@@ -253,65 +371,171 @@
       width: 190px;
       height: 190px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255,255,255,0.45) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, transparent 70%);
       animation: heroSheen 5.5s ease-in-out infinite;
       pointer-events: none;
     }
 
     /* 7 Slow-Winding Live Progress Animations */
     @keyframes waveFlow {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-28px); }
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-28px);
+      }
     }
+
     @keyframes emberBreathe {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 8px 2px rgba(255,255,255,0.95), 0 0 18px 4px rgba(254,240,138,0.65); }
-      50% { transform: translate(-50%, -50%) scale(1.22); box-shadow: 0 0 14px 4px rgba(255,255,255,1), 0 0 26px 8px rgba(254,215,170,0.85); }
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.95), 0 0 18px 4px rgba(254, 240, 138, 0.65);
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.22);
+        box-shadow: 0 0 14px 4px rgba(255, 255, 255, 1), 0 0 26px 8px rgba(254, 215, 170, 0.85);
+      }
     }
+
     @keyframes emberSpark {
-      0% { transform: translate(0, 0) scale(1); opacity: 0.9; }
-      100% { transform: translate(10px, -11px) scale(0.2); opacity: 0; }
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: translate(10px, -11px) scale(0.2);
+        opacity: 0;
+      }
     }
+
     @keyframes liquidSlosh {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 200% 50%;
+      }
     }
+
     @keyframes tickBreathe {
-      0%, 100% { transform: scaleY(1); opacity: 1; }
-      50% { transform: scaleY(1.45); opacity: 0.72; }
+
+      0%,
+      100% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scaleY(1.45);
+        opacity: 0.72;
+      }
     }
+
     @keyframes segFillSlow {
-      0% { transform: scaleX(0.15); opacity: 0.65; }
-      50% { transform: scaleX(0.95); opacity: 1; }
-      100% { transform: scaleX(0.15); opacity: 0.65; }
+      0% {
+        transform: scaleX(0.15);
+        opacity: 0.65;
+      }
+
+      50% {
+        transform: scaleX(0.95);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scaleX(0.15);
+        opacity: 0.65;
+      }
     }
+
     @keyframes dotBreath {
-      0%, 100% { transform: scale(1); opacity: 0.95; }
-      50% { transform: scale(1.55); opacity: 0.55; }
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.95;
+      }
+
+      50% {
+        transform: scale(1.55);
+        opacity: 0.55;
+      }
     }
-    .m3-wave-path { animation: waveFlow 3.2s linear infinite; }
-    .ember-head { animation: emberBreathe 2.8s ease-in-out infinite; }
-    .ember-spark-1 { animation: emberSpark 2.4s ease-out infinite; }
-    .ember-spark-2 { animation: emberSpark 2.4s ease-out 1.2s infinite; }
+
+    .m3-wave-path {
+      animation: waveFlow 3.2s linear infinite;
+    }
+
+    .ember-head {
+      animation: emberBreathe 2.8s ease-in-out infinite;
+    }
+
+    .ember-spark-1 {
+      animation: emberSpark 2.4s ease-out infinite;
+    }
+
+    .ember-spark-2 {
+      animation: emberSpark 2.4s ease-out 1.2s infinite;
+    }
+
     .liquid-bar {
-      background: linear-gradient(90deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,1) 25%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,1) 75%, rgba(255,255,255,0.82) 100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 0.82) 100%);
       background-size: 200% 100%;
       animation: liquidSlosh 4.5s linear infinite;
     }
-    .tick-active { animation: tickBreathe 2.6s ease-in-out infinite; transform-origin: center; }
-    .seg-active-fill { animation: segFillSlow 4.2s ease-in-out infinite; transform-origin: left center; }
-    .dot-lead { animation: dotBreath 2.4s ease-in-out infinite; }
+
+    .tick-active {
+      animation: tickBreathe 2.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .seg-active-fill {
+      animation: segFillSlow 4.2s ease-in-out infinite;
+      transform-origin: left center;
+    }
+
+    .dot-lead {
+      animation: dotBreath 2.4s ease-in-out infinite;
+    }
 
     /* ==================== ANDROID 16 NOTIFICATIONS & M3 SWITCHES ==================== */
     @keyframes headsUpDrop {
-      from { opacity: 0; transform: translateY(-24px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
+
     @keyframes shadePull {
-      from { opacity: 0; transform: translateY(-18px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    .animate-headsup { animation: headsUpDrop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .animate-shade { animation: shadePull 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    .animate-headsup {
+      animation: headsUpDrop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .animate-shade {
+      animation: shadePull 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 
     /* Android 16 Status Bar Live Update Chip */
     .status-live-chip {
@@ -329,7 +553,10 @@
       box-shadow: 0 1px 6px rgba(249, 105, 69, 0.45);
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .status-live-chip:active { transform: scale(0.94); }
+
+    .status-live-chip:active {
+      transform: scale(0.94);
+    }
 
     /* Material 3 Expressive Switch */
     .m3-switch {
@@ -343,10 +570,12 @@
       flex-shrink: 0;
       cursor: pointer;
     }
+
     .m3-switch[aria-checked="true"] {
       background: #5B50E6;
       border-color: #5B50E6;
     }
+
     .m3-switch::after {
       content: '';
       position: absolute;
@@ -359,7 +588,11 @@
       transform: translateY(-50%);
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.18s ease, height 0.18s ease, background-color 0.2s ease;
     }
-    html.dark .m3-switch::after { background: #CBD5E1; }
+
+    html.dark .m3-switch::after {
+      background: #CBD5E1;
+    }
+
     .m3-switch[aria-checked="true"]::after {
       width: 19px;
       height: 19px;
@@ -376,6 +609,7 @@
         linear-gradient(165deg, #F6F8FC 0%, #ECEFF8 55%, #FDF2EE 100%);
       color: #0F172A;
     }
+
     html.theme-paper .a16-lockscreen {
       background:
         radial-gradient(circle at 20% 16%, rgba(249, 105, 69, 0.18) 0%, transparent 46%),
@@ -383,6 +617,7 @@
         linear-gradient(165deg, #F8F4EC 0%, #F1EAE0 55%, #F8EFE6 100%);
       color: #1F1A15;
     }
+
     html.dark .a16-lockscreen {
       background:
         radial-gradient(circle at 22% 18%, rgba(249, 105, 69, 0.30) 0%, transparent 45%),
@@ -398,10 +633,12 @@
       -webkit-backdrop-filter: blur(24px);
       color: #0F172A;
     }
+
     html.theme-paper .a16-shade-bg {
       background: rgba(244, 239, 230, 0.95);
       color: #1F1A15;
     }
+
     html.dark .a16-shade-bg {
       background: rgba(9, 11, 16, 0.94);
       color: #FFFFFF;
@@ -414,28 +651,33 @@
       color: #0F172A;
       box-shadow: 0 10px 26px -8px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
     }
+
     html.theme-paper .a16-card {
       background: rgba(252, 251, 247, 0.97);
       border: 1px solid rgba(68, 55, 42, 0.11);
       color: #1F1A15;
       box-shadow: 0 10px 24px -8px rgba(68, 55, 42, 0.12);
     }
+
     html.dark .a16-card {
       background: rgba(24, 28, 39, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.10);
       color: #F8FAFC;
       box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.65);
     }
+
     .a16-card-silent {
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(15, 23, 42, 0.07);
       color: #0F172A;
     }
+
     html.theme-paper .a16-card-silent {
       background: rgba(252, 251, 247, 0.78);
       border: 1px solid rgba(68, 55, 42, 0.10);
       color: #1F1A15;
     }
+
     html.dark .a16-card-silent {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.10);
@@ -450,55 +692,189 @@
   <link rel="stylesheet" href="./vendor/tailwind.css" />
   <style>
     /* bottom tabs: rounded highlight behind the selected one */
-    .nav-tab { isolation: isolate; }
-    .nav-tab .nav-indicator { top: 1px; bottom: 1px; height: auto; width: 76px; border-radius: 16px; opacity: .13; z-index: -1; }
+    .nav-tab {
+      isolation: isolate;
+    }
+
+    .nav-tab .nav-indicator {
+      top: 1px;
+      bottom: 1px;
+      height: auto;
+      width: 76px;
+      border-radius: 16px;
+      opacity: .13;
+      z-index: -1;
+    }
   </style>
   <style>
     /* calm, HOME-style finish */
-    #headerDate, #heroScenarioCard .text-\[22px\] { font-family: 'Noto Serif', Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
-    #heroScenarioCard { filter: saturate(.82) brightness(.95); box-shadow: 0 6px 18px -10px rgba(30,25,20,.35) !important; }
-    #heroScenarioCard [class*="blur-"] { display: none; }
-    #liveProgressHost * { box-shadow: none !important; }
-    #liveProgressHost > * { transform: scaleY(.6); }
-    .schedule-card { box-shadow: none; border-radius: 18px; }
-    button[data-open-slot][title] { height: 6px !important; min-height: 0 !important; box-shadow: none !important; border: 0 !important; }
-    button { -webkit-tap-highlight-color: transparent; }
-    button { transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .25s, color .25s, opacity .25s; }
-    button:active { transform: scale(.97); }
-    .nav-tab .nav-indicator:not(.hidden) { animation: pill .28s cubic-bezier(.22,1,.36,1); }
-    @keyframes pill { from { width: 36px; opacity: 0; } }
-    .card-rise { animation-duration: .38s; }
-    body.still .card-rise { animation: none; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    #headerDate,
+    #heroScenarioCard .text-\[22px\] {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+
+    #heroScenarioCard {
+      filter: saturate(.82) brightness(.95);
+      box-shadow: 0 6px 18px -10px rgba(30, 25, 20, .35) !important;
+    }
+
+    #heroScenarioCard [class*="blur-"] {
+      display: none;
+    }
+
+    #liveProgressHost * {
+      box-shadow: none !important;
+    }
+
+    #liveProgressHost>* {
+      transform: scaleY(.6);
+    }
+
+    .schedule-card {
+      box-shadow: none;
+      border-radius: 18px;
+    }
+
+    button[data-open-slot][title] {
+      height: 6px !important;
+      min-height: 0 !important;
+      box-shadow: none !important;
+      border: 0 !important;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      transition: transform .18s cubic-bezier(.22, 1, .36, 1), background-color .25s, color .25s, opacity .25s;
+    }
+
+    button:active {
+      transform: scale(.97);
+    }
+
+    .nav-tab .nav-indicator:not(.hidden) {
+      animation: pill .28s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @keyframes pill {
+      from {
+        width: 36px;
+        opacity: 0;
+      }
+    }
+
+    .card-rise {
+      animation-duration: .38s;
+    }
+
+    body.still .card-rise {
+      animation: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
   <style>
     /* progress bar: fills on open and burns at the leading edge in the subject colour */
-    #heroScenarioCard { --fire: #F26044; }
-    #liveProgressHost div { overflow: visible !important; }
-    #liveProgressHost .live-beacon-ring, #liveProgressHost > div > span { display: none; }
-    #liveProgressHost .live-progress-fill { position: relative; animation: none; transition: width 1s linear; box-shadow: none !important;
-      background: linear-gradient(90deg, rgba(255,255,255,.55), color-mix(in srgb, var(--fire) 30%, #fff) 70%, #fff) !important; }
-    body:not(.still) #liveProgressHost .live-progress-fill { animation: fillIn 1.4s cubic-bezier(.22,1,.36,1); }
-    #liveProgressHost .live-progress-fill::before, #liveProgressHost .live-progress-fill::after { content: ''; position: absolute; top: auto; left: auto; inset-inline-start: auto; bottom: -4px; animation-delay: 0s; opacity: 1; pointer-events: none; transform-origin: 50% 100%; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M13 0C14 7 23 11 23 21c0 6-5 11-11 11S1 27 1 21c0-5 3-8 5-11 0 3 1 5 3 6C8 9 11 5 13 0z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M13 0C14 7 23 11 23 21c0 6-5 11-11 11S1 27 1 21c0-5 3-8 5-11 0 3 1 5 3 6C8 9 11 5 13 0z'/%3E%3C/svg%3E") center/contain no-repeat; }
-    #liveProgressHost .live-progress-fill::before { width: 28px; height: 38px; right: -14px; background: linear-gradient(0deg, #fff 8%, color-mix(in srgb, var(--fire) 35%, #fff) 45%, color-mix(in srgb, var(--fire) 55%, #FFD23F)); animation: flame .38s ease-in-out infinite alternate; }
-    #liveProgressHost .live-progress-fill::after { width: 14px; height: 20px; right: -7px; background: #fff; animation: flame .27s ease-in-out infinite alternate-reverse; }
-    @keyframes fillIn { from { width: 0; } }
-    @keyframes flame { from { transform: skewX(-7deg) scale(.88, .9); } to { transform: skewX(6deg) scale(1.06, 1.14); } }
+    #heroScenarioCard {
+      --fire: #F26044;
+    }
+
+    #liveProgressHost div {
+      overflow: visible !important;
+    }
+
+    #liveProgressHost .live-beacon-ring,
+    #liveProgressHost>div>span {
+      display: none;
+    }
+
+    #liveProgressHost .live-progress-fill {
+      position: relative;
+      animation: none;
+      transition: width 1s linear;
+      box-shadow: none !important;
+      background: linear-gradient(90deg, rgba(255, 255, 255, .55), color-mix(in srgb, var(--fire) 30%, #fff) 70%, #fff) !important;
+    }
+
+    body:not(.still) #liveProgressHost .live-progress-fill {
+      animation: fillIn 1.4s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    #liveProgressHost .live-progress-fill::before,
+    #liveProgressHost .live-progress-fill::after {
+      content: '';
+      position: absolute;
+      top: auto;
+      left: auto;
+      inset-inline-start: auto;
+      bottom: -4px;
+      animation-delay: 0s;
+      opacity: 1;
+      pointer-events: none;
+      transform-origin: 50% 100%;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M13 0C14 7 23 11 23 21c0 6-5 11-11 11S1 27 1 21c0-5 3-8 5-11 0 3 1 5 3 6C8 9 11 5 13 0z'/%3E%3C/svg%3E") center/contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M13 0C14 7 23 11 23 21c0 6-5 11-11 11S1 27 1 21c0-5 3-8 5-11 0 3 1 5 3 6C8 9 11 5 13 0z'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+
+    #liveProgressHost .live-progress-fill::before {
+      width: 28px;
+      height: 38px;
+      right: -14px;
+      background: linear-gradient(0deg, #fff 8%, color-mix(in srgb, var(--fire) 35%, #fff) 45%, color-mix(in srgb, var(--fire) 55%, #FFD23F));
+      animation: flame .38s ease-in-out infinite alternate;
+    }
+
+    #liveProgressHost .live-progress-fill::after {
+      width: 14px;
+      height: 20px;
+      right: -7px;
+      background: #fff;
+      animation: flame .27s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes fillIn {
+      from {
+        width: 0;
+      }
+    }
+
+    @keyframes flame {
+      from {
+        transform: skewX(-7deg) scale(.88, .9);
+      }
+
+      to {
+        transform: skewX(6deg) scale(1.06, 1.14);
+      }
+    }
   </style>
 </head>
+
 <body class="fullscreen-mode min-h-screen bg-[#F6F7FA] dark:bg-[#000000] text-slate-900 dark:text-slate-100">
 
   <div class="stage-wrap min-h-screen flex flex-col lg:flex-row items-center justify-center gap-6 p-3.5 lg:p-5">
 
     <!-- ==================== LEFT: LIVE SCENARIO, THEME & HARDWARE DOCK ==================== -->
     <aside class="preview-dock w-full max-w-[394px] lg:w-[324px] shrink-0 space-y-3">
-      <div class="rounded-[24px] bg-white/95 dark:bg-[#11151F] border border-slate-200/90 dark:border-white/10 p-4 shadow-sm space-y-3.5">
+      <div
+        class="rounded-[24px] bg-white/95 dark:bg-[#11151F] border border-slate-200/90 dark:border-white/10 p-4 shadow-sm space-y-3.5">
         <div class="flex items-center justify-between">
           <div>
-            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Live Prototype Lab</div>
+            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Live Prototype Lab</div>
             <h2 class="text-sm font-extrabold text-slate-950 dark:text-white">Scenarios &amp; Aesthetics</h2>
           </div>
-          <button id="toggleFullscreenBtn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition">
+          <button id="toggleFullscreenBtn" type="button"
+            class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition">
             Hide Rim
           </button>
         </div>
@@ -561,58 +937,80 @@
           <!-- 7 Live Progress Bar Animation Ideas -->
           <div class="pt-2 border-t border-slate-100 dark:border-white/10 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-slate-800 dark:text-slate-200">Progress Animation (7 Ideas)</span>
-              <button id="toggleCreepBtn" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded-md border transition">Slow Creep: ON</button>
+              <span class="text-[11px] font-extrabold text-slate-800 dark:text-slate-200">Progress Animation (7
+                Ideas)</span>
+              <button id="toggleCreepBtn" type="button"
+                class="text-[10px] font-bold px-2 py-0.5 rounded-md border transition">Slow Creep: ON</button>
             </div>
             <div class="flex flex-wrap gap-1" id="animStyleGrid">
-              <button type="button" data-anim="wave" class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">1. Wavy Ripple</button>
-              <button type="button" data-anim="ember" class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">2. Candle Burn</button>
-              <button type="button" data-anim="liquid" class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">3. Liquid Tide</button>
-              <button type="button" data-anim="ticks" class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">4. Watch Ticks</button>
-              <button type="button" data-anim="segments" class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">5. 5m Blocks</button>
-              <button type="button" data-anim="shimmer" class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">6. Beacon Glow</button>
-              <button type="button" data-anim="dots" class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">7. Dot Trail</button>
+              <button type="button" data-anim="wave"
+                class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">1. Wavy Ripple</button>
+              <button type="button" data-anim="ember"
+                class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">2. Candle Burn</button>
+              <button type="button" data-anim="liquid"
+                class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">3. Liquid Tide</button>
+              <button type="button" data-anim="ticks"
+                class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">4. Watch Ticks</button>
+              <button type="button" data-anim="segments"
+                class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">5. 5m Blocks</button>
+              <button type="button" data-anim="shimmer"
+                class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">6. Beacon Glow</button>
+              <button type="button" data-anim="dots"
+                class="anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition">7. Dot Trail</button>
             </div>
           </div>
 
           <!-- Android 16 Notification Simulator -->
           <div class="pt-2 border-t border-slate-100 dark:border-white/10 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-slate-800 dark:text-slate-200">Android 16 Notifications</span>
-              <button id="dockOpenNotifSettingsBtn" type="button" class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Settings</button>
+              <span class="text-[11px] font-extrabold text-slate-800 dark:text-slate-200">Android 16
+                Notifications</span>
+              <button id="dockOpenNotifSettingsBtn" type="button"
+                class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Settings</button>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
-              <button id="dockLockScreenBtn" type="button" class="px-2 py-1.5 rounded-xl bg-slate-900 dark:bg-white/10 text-white text-[10.5px] font-bold hover:opacity-90 transition flex items-center justify-center gap-1">
+              <button id="dockLockScreenBtn" type="button"
+                class="px-2 py-1.5 rounded-xl bg-slate-900 dark:bg-white/10 text-white text-[10.5px] font-bold hover:opacity-90 transition flex items-center justify-center gap-1">
                 <i data-lucide="lock" class="w-3 h-3"></i>
                 <span>Lock</span>
               </button>
-              <button id="dockOpenShadeBtn" type="button" class="px-2 py-1.5 rounded-xl bg-[#5B50E6] text-white text-[10.5px] font-bold hover:opacity-90 transition flex items-center justify-center gap-1">
+              <button id="dockOpenShadeBtn" type="button"
+                class="px-2 py-1.5 rounded-xl bg-[#5B50E6] text-white text-[10.5px] font-bold hover:opacity-90 transition flex items-center justify-center gap-1">
                 <i data-lucide="bell-ring" class="w-3 h-3"></i>
                 <span>Shade</span>
               </button>
-              <button id="dockHeadsUpBtn" type="button" class="px-2 py-1.5 rounded-xl bg-[#F96945] text-white text-[10.5px] font-bold hover:opacity-90 transition flex items-center justify-center gap-1">
+              <button id="dockHeadsUpBtn" type="button"
+                class="px-2 py-1.5 rounded-xl bg-[#F96945] text-white text-[10.5px] font-bold hover:opacity-90 transition flex items-center justify-center gap-1">
                 <i data-lucide="zap" class="w-3 h-3"></i>
                 <span>Heads-Up</span>
               </button>
             </div>
             <div class="grid grid-cols-6 gap-1" id="dockNotifVariants">
-              <button type="button" data-fire-notif="liveProgress" title="01 Live ProgressStyle" class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">01</button>
-              <button type="button" data-fire-notif="beforeClass" title="02 Before-Class Homework" class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">02</button>
-              <button type="button" data-fire-notif="inlineReply" title="03 Inline Quick-Note" class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">03</button>
-              <button type="button" data-fire-notif="freeWindow" title="04 Free-Window Nudge" class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">04</button>
-              <button type="button" data-fire-notif="nightDigest" title="05 9 PM Digest" class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">05</button>
-              <button type="button" data-fire-notif="quietCarryover" title="06 Quiet Carryover" class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">06</button>
+              <button type="button" data-fire-notif="liveProgress" title="01 Live ProgressStyle"
+                class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">01</button>
+              <button type="button" data-fire-notif="beforeClass" title="02 Before-Class Homework"
+                class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">02</button>
+              <button type="button" data-fire-notif="inlineReply" title="03 Inline Quick-Note"
+                class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">03</button>
+              <button type="button" data-fire-notif="freeWindow" title="04 Free-Window Nudge"
+                class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">04</button>
+              <button type="button" data-fire-notif="nightDigest" title="05 9 PM Digest"
+                class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">05</button>
+              <button type="button" data-fire-notif="quietCarryover" title="06 Quiet Carryover"
+                class="py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">06</button>
             </div>
           </div>
 
-          <button id="dockOpenCustomizerBtn" type="button" class="w-full h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30 text-xs font-extrabold flex items-center justify-center gap-1.5 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition">
+          <button id="dockOpenCustomizerBtn" type="button"
+            class="w-full h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30 text-xs font-extrabold flex items-center justify-center gap-1.5 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
             <span>Open Subject Customizer</span>
           </button>
         </div>
 
         <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          Tap any class card or segment to edit its room, faculty, or color — or tap <strong>"By Adiii"</strong> 3&times; at the bottom for Quick-Edit Mode.
+          Tap any class card or segment to edit its room, faculty, or color — or tap <strong>"By Adiii"</strong>
+          3&times; at the bottom for Quick-Edit Mode.
         </p>
       </div>
     </aside>
@@ -622,16 +1020,21 @@
       <div class="phone-screen">
 
         <!-- Simulated Edge-to-Edge Status Bar + Android 16 Live Chip + Physical Punch-Hole Camera -->
-        <div id="simStatusBar" title="Tap to pull down Android 16 Notification Shade" class="sim-status-bar relative z-30 h-[36px] px-5 flex items-center justify-between text-[11px] font-semibold shrink-0 select-none cursor-pointer" style="background-color: var(--app-bg);">
+        <div id="simStatusBar" title="Tap to pull down Android 16 Notification Shade"
+          class="sim-status-bar relative z-30 h-[36px] px-5 flex items-center justify-between text-[11px] font-semibold shrink-0 select-none cursor-pointer"
+          style="background-color: var(--app-bg);">
           <div class="flex items-center gap-1.5 min-w-0">
             <span id="simClockText" class="font-mono tracking-tight">08:25</span>
-            <button id="statusLiveChip" type="button" class="status-live-chip" title="Android 16 Live Update Chip — tap for Shade">
+            <button id="statusLiveChip" type="button" class="status-live-chip"
+              title="Android 16 Live Update Chip — tap for Shade">
               <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
               <span id="statusLiveChipText">HP · 1h10m</span>
             </button>
           </div>
 
-          <div class="absolute left-1/2 -translate-x-1/2 top-[8px] w-[19px] h-[19px] rounded-full bg-[#09090B] ring-1 ring-white/10 flex items-center justify-center shadow-inner pointer-events-none" aria-hidden="true">
+          <div
+            class="absolute left-1/2 -translate-x-1/2 top-[8px] w-[19px] h-[19px] rounded-full bg-[#09090B] ring-1 ring-white/10 flex items-center justify-center shadow-inner pointer-events-none"
+            aria-hidden="true">
             <div class="w-[6.5px] h-[6.5px] rounded-full bg-[#1E293B] ring-1 ring-indigo-500/30"></div>
           </div>
 
@@ -643,11 +1046,13 @@
         </div>
 
         <!-- Clean Editorial Header with Personal "Hey Adiii" Greeting (No Batch Pill Clutter) -->
-        <header id="appHeader" class="z-20 px-4 pt-1.5 pb-2 flex items-center justify-between gap-2 shrink-0" style="background-color: var(--app-bg);">
+        <header id="appHeader" class="z-20 px-4 pt-1.5 pb-2 flex items-center justify-between gap-2 shrink-0"
+          style="background-color: var(--app-bg);">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span id="headerGreeting" class="text-[11.5px] font-semibold app-muted leading-none">Hey Adiii</span>
-              <span id="editBadge" class="hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 leading-none">EDIT</span>
+              <span id="editBadge"
+                class="hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 leading-none">EDIT</span>
             </div>
             <h1 class="text-[21px] font-extrabold tracking-tight leading-tight truncate mt-0.5" id="headerDate">
               Friday 1 Jan
@@ -655,11 +1060,15 @@
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="openNotifSettingsBtn" type="button" title="Notification Settings" aria-label="Notification Settings" class="relative w-8 h-8 rounded-full app-surface border flex items-center justify-center app-muted hover:text-indigo-500 active:scale-95 transition">
+            <button id="openNotifSettingsBtn" type="button" title="Notification Settings"
+              aria-label="Notification Settings"
+              class="relative w-8 h-8 rounded-full app-surface border flex items-center justify-center app-muted hover:text-indigo-500 active:scale-95 transition">
               <i data-lucide="bell" class="w-3.5 h-3.5"></i>
               <span id="notifHeaderDot" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#F96945]"></span>
             </button>
-            <button id="openCustomizePickerBtn" type="button" title="Customize subjects & colors" aria-label="Customize subjects" class="w-8 h-8 rounded-full app-surface border flex items-center justify-center app-muted hover:text-indigo-500 active:scale-95 transition">
+            <button id="openCustomizePickerBtn" type="button" title="Customize subjects & colors"
+              aria-label="Customize subjects"
+              class="w-8 h-8 rounded-full app-surface border flex items-center justify-center app-muted hover:text-indigo-500 active:scale-95 transition">
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -672,12 +1081,15 @@
           <section id="view-today" class="view-section animate-fade space-y-3.5">
 
             <!-- Clean Borderless Tappable Thought Line -->
-            <button id="thoughtStrip" type="button" class="w-full text-left px-0.5 -mt-1.5 flex items-center gap-1.5 active:opacity-70 transition">
-              <p id="thoughtText" class="text-[12px] italic font-medium app-muted leading-snug truncate">“Finish the lab clean, keep the evening yours.”</p>
+            <button id="thoughtStrip" type="button"
+              class="w-full text-left px-0.5 -mt-1.5 flex items-center gap-1.5 active:opacity-70 transition">
+              <p id="thoughtText" class="text-[12px] italic font-medium app-muted leading-snug truncate">“Finish the lab
+                clean, keep the evening yours.”</p>
             </button>
 
             <!-- 1. HERO LIVE / SCENARIO CARD (Matte Coral-Orange + Soft Ambient Glow) -->
-            <div id="heroScenarioCard" class="relative overflow-hidden rounded-[22px] p-[18px] text-white transition-all"></div>
+            <div id="heroScenarioCard"
+              class="relative overflow-hidden rounded-[22px] p-[18px] text-white transition-all"></div>
 
             <!-- 2. HANDCRAFTED DAY FLOW STRIP (Proportional Mini Timeline + Clean M–F Switcher) -->
             <div class="space-y-2">
@@ -687,11 +1099,16 @@
                   <span id="dayProgressMeta" class="text-[11px] font-mono font-semibold app-subtle"></span>
                 </div>
                 <div class="flex items-center gap-1" id="miniDaySwitcher">
-                  <button type="button" data-day="MON" class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">M</button>
-                  <button type="button" data-day="TUE" class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">T</button>
-                  <button type="button" data-day="WED" class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">W</button>
-                  <button type="button" data-day="THU" class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">Th</button>
-                  <button type="button" data-day="FRI" class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">F</button>
+                  <button type="button" data-day="MON"
+                    class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">M</button>
+                  <button type="button" data-day="TUE"
+                    class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">T</button>
+                  <button type="button" data-day="WED"
+                    class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">W</button>
+                  <button type="button" data-day="THU"
+                    class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">Th</button>
+                  <button type="button" data-day="FRI"
+                    class="mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center">F</button>
                 </div>
               </div>
 
@@ -706,13 +1123,18 @@
             <div class="pt-1 space-y-2">
               <div class="flex items-center justify-between px-0.5">
                 <h2 class="text-[11px] font-bold uppercase tracking-wider app-subtle">Up Next · Tasks</h2>
-                <button type="button" data-nav="tasks" class="text-[11px] font-semibold text-[#5B50E6] dark:text-indigo-400">View all</button>
+                <button type="button" data-nav="tasks"
+                  class="text-[11px] font-semibold text-[#5B50E6] dark:text-indigo-400">View all</button>
               </div>
-              <div id="dueSoonCard" class="rounded-[15px] app-surface border px-3.5 py-3" style="box-shadow: var(--card-shadow);"></div>
+              <div id="dueSoonCard" class="rounded-[15px] app-surface border px-3.5 py-3"
+                style="box-shadow: var(--card-shadow);"></div>
 
-              <div class="rounded-[14px] app-surface border p-1.5 flex items-center gap-1.5" style="box-shadow: var(--card-shadow);">
-                <input id="quickTaskInput" type="text" placeholder="Quick note or homework..." class="flex-1 h-8 px-2.5 rounded-lg bg-transparent text-xs font-medium placeholder:text-slate-400 outline-none" />
-                <button id="quickTaskAddBtn" type="button" class="h-8 px-3.5 rounded-lg bg-[#5B50E6] text-white text-[11px] font-bold active:scale-95 transition shrink-0">Add</button>
+              <div class="rounded-[14px] app-surface border p-1.5 flex items-center gap-1.5"
+                style="box-shadow: var(--card-shadow);">
+                <input id="quickTaskInput" type="text" placeholder="Quick note or homework..."
+                  class="flex-1 h-8 px-2.5 rounded-lg bg-transparent text-xs font-medium placeholder:text-slate-400 outline-none" />
+                <button id="quickTaskAddBtn" type="button"
+                  class="h-8 px-3.5 rounded-lg bg-[#5B50E6] text-white text-[11px] font-bold active:scale-95 transition shrink-0">Add</button>
               </div>
             </div>
           </section>
@@ -724,7 +1146,8 @@
 
             <div class="grid items-center gap-1" style="grid-template-columns: 31px 1fr;">
               <div></div>
-              <div class="lunch-strip h-[30px] rounded-[10px] px-2.5 flex items-center justify-between text-[10px] font-extrabold tracking-wide">
+              <div
+                class="lunch-strip h-[30px] rounded-[10px] px-2.5 flex items-center justify-between text-[10px] font-extrabold tracking-wide">
                 <span class="inline-flex items-center gap-1.5">
                   <i data-lucide="utensils" class="w-3 h-3"></i>
                   <span>LUNCH BREAK</span>
@@ -747,7 +1170,8 @@
           <!-- ==================== VIEW 3: TASKS ==================== -->
           <section id="view-tasks" class="view-section hidden animate-fade space-y-3">
             <div class="rounded-[18px] app-surface border p-3.5 space-y-3" style="box-shadow: var(--card-shadow);">
-              <input id="taskInput" type="text" placeholder="Add homework or reminder..." class="w-full h-10 px-3 rounded-xl app-surface-2 text-sm font-medium placeholder:text-slate-400 outline-none" />
+              <input id="taskInput" type="text" placeholder="Add homework or reminder..."
+                class="w-full h-10 px-3 rounded-xl app-surface-2 text-sm font-medium placeholder:text-slate-400 outline-none" />
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-wider app-subtle mb-1.5">Subject</div>
                 <div id="taskSubjectPills" class="flex flex-wrap gap-1.5"></div>
@@ -755,80 +1179,105 @@
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-wider app-subtle mb-1.5">Deadline</div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" data-dl="Today" class="dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition">Today</button>
-                  <button type="button" data-dl="Tomorrow" class="dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition">Tomorrow</button>
-                  <button type="button" data-dl="In 2 days" class="dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition">In 2 days</button>
-                  <button type="button" data-dl="Next week" class="dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition">Next week</button>
-                  <label class="relative inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11px] font-bold border app-surface cursor-pointer">
+                  <button type="button" data-dl="Today"
+                    class="dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition">Today</button>
+                  <button type="button" data-dl="Tomorrow"
+                    class="dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition">Tomorrow</button>
+                  <button type="button" data-dl="In 2 days"
+                    class="dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition">In 2 days</button>
+                  <button type="button" data-dl="Next week"
+                    class="dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition">Next week</button>
+                  <label
+                    class="relative inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11px] font-bold border app-surface cursor-pointer">
                     <i data-lucide="calendar" class="w-3 h-3"></i>
                     <span>Pick</span>
                     <input id="taskDatePicker" type="date" class="absolute inset-0 opacity-0 cursor-pointer" />
                   </label>
                 </div>
               </div>
-              <button id="addTaskMainBtn" type="button" class="w-full h-10 rounded-xl bg-[#5B50E6] text-white text-xs font-extrabold shadow-sm active:scale-[0.99] transition">
+              <button id="addTaskMainBtn" type="button"
+                class="w-full h-10 rounded-xl bg-[#5B50E6] text-white text-xs font-extrabold shadow-sm active:scale-[0.99] transition">
                 Add Task
               </button>
             </div>
 
-            <div id="tasksListCard" class="rounded-[18px] app-surface border p-4" style="box-shadow: var(--card-shadow);"></div>
+            <div id="tasksListCard" class="rounded-[18px] app-surface border p-4"
+              style="box-shadow: var(--card-shadow);"></div>
           </section>
 
           <!-- Discreet Footer with Hidden 3-Tap Edit Trigger -->
           <footer id="appFooter" class="mt-5 flex flex-col items-center gap-1 text-center">
-            <button id="secretFooterTrigger" type="button" class="text-[10.5px] font-medium app-subtle hover:opacity-80 px-3 py-1 rounded-full select-none transition">
+            <button id="secretFooterTrigger" type="button"
+              class="text-[10.5px] font-medium app-subtle hover:opacity-80 px-3 py-1 rounded-full select-none transition">
               6BTMA Sem VI · <span class="font-bold">By Adiii</span>
             </button>
             <div id="editStatusRow" class="hidden flex items-center gap-2 text-[10.5px]">
               <span id="editCountLabel" class="font-semibold text-amber-600 dark:text-amber-300"></span>
-              <button id="openManageEditsBtn" type="button" class="font-bold text-indigo-600 dark:text-indigo-400 underline">Manage edits</button>
+              <button id="openManageEditsBtn" type="button"
+                class="font-bold text-indigo-600 dark:text-indigo-400 underline">Manage edits</button>
             </div>
           </footer>
         </main>
 
         <!-- Frosted App 3-Tab Bottom Navigation Bar with Crisp Top Active Indicator -->
-        <nav class="z-20 backdrop-blur-md border-t px-4 pb-1 shrink-0" style="background-color: var(--app-surface); border-color: var(--app-border);" aria-label="Bottom Navigation">
+        <nav class="z-20 backdrop-blur-md border-t px-4 pb-1 shrink-0"
+          style="background-color: var(--app-surface); border-color: var(--app-border);" aria-label="Bottom Navigation">
           <div class="grid grid-cols-3">
-            <button type="button" data-nav="today" class="nav-tab relative flex flex-col items-center justify-center gap-0.5 h-12 transition">
-              <span class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[2.5px] rounded-full bg-[#5B50E6] dark:bg-indigo-400"></span>
+            <button type="button" data-nav="today"
+              class="nav-tab relative flex flex-col items-center justify-center gap-0.5 h-12 transition">
+              <span
+                class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[2.5px] rounded-full bg-[#5B50E6] dark:bg-indigo-400"></span>
               <i data-lucide="calendar-clock" class="w-[18px] h-[18px]"></i>
               <span class="text-[10.5px] font-semibold">Today</span>
             </button>
-            <button type="button" data-nav="week" class="nav-tab relative flex flex-col items-center justify-center gap-0.5 h-12 transition">
-              <span class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[2.5px] rounded-full bg-[#5B50E6] dark:bg-indigo-400"></span>
+            <button type="button" data-nav="week"
+              class="nav-tab relative flex flex-col items-center justify-center gap-0.5 h-12 transition">
+              <span
+                class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[2.5px] rounded-full bg-[#5B50E6] dark:bg-indigo-400"></span>
               <i data-lucide="calendar-days" class="w-[18px] h-[18px]"></i>
               <span class="text-[10.5px] font-semibold">Week</span>
             </button>
-            <button type="button" data-nav="tasks" class="nav-tab relative flex flex-col items-center justify-center gap-0.5 h-12 transition">
-              <span class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[2.5px] rounded-full bg-[#5B50E6] dark:bg-indigo-400"></span>
+            <button type="button" data-nav="tasks"
+              class="nav-tab relative flex flex-col items-center justify-center gap-0.5 h-12 transition">
+              <span
+                class="nav-indicator hidden absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[2.5px] rounded-full bg-[#5B50E6] dark:bg-indigo-400"></span>
               <i data-lucide="list-checks" class="w-[18px] h-[18px]"></i>
               <span class="text-[10.5px] font-semibold">Tasks</span>
-              <span id="tasksNavBadge" class="hidden absolute top-2 right-[32%] w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+              <span id="tasksNavBadge"
+                class="hidden absolute top-2 right-[32%] w-1.5 h-1.5 rounded-full bg-rose-500"></span>
             </button>
           </div>
         </nav>
 
         <!-- Simulated Android System Navigation Bar (3-Button OR Gesture Pill) -->
-        <div id="simSysNav" class="sim-sys-nav z-20 shrink-0 flex items-center justify-center select-none transition-all"></div>
+        <div id="simSysNav"
+          class="sim-sys-nav z-20 shrink-0 flex items-center justify-center select-none transition-all"></div>
 
         <!-- ==================== IN-PHONE OVERLAY SHEETS ==================== -->
 
         <!-- Sheet 1: Class Detail + Customize Subject Color/Room/Faculty + Homework -->
-        <div id="classSheet" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
-          <div class="w-full app-surface border-t rounded-t-[28px] shadow-2xl overflow-hidden max-h-[85%] overflow-y-auto animate-sheet">
+        <div id="classSheet"
+          class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
+          <div
+            class="w-full app-surface border-t rounded-t-[28px] shadow-2xl overflow-hidden max-h-[85%] overflow-y-auto animate-sheet">
             <div id="classSheetBody"></div>
           </div>
         </div>
 
         <!-- Sheet 2: Global Subject Customizer (Colors & Short Codes) -->
-        <div id="subjectCustomizerSheet" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
-          <div class="w-full app-surface border-t rounded-t-[28px] shadow-2xl p-5 space-y-4 max-h-[85%] overflow-y-auto animate-sheet">
+        <div id="subjectCustomizerSheet"
+          class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
+          <div
+            class="w-full app-surface border-t rounded-t-[28px] shadow-2xl p-5 space-y-4 max-h-[85%] overflow-y-auto animate-sheet">
             <div class="flex items-center justify-between">
               <div>
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">TimeTable · Personalize</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">TimeTable · Personalize
+                </div>
                 <h2 class="text-base font-extrabold">Theme &amp; Subjects</h2>
               </div>
-              <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full app-surface-2 flex items-center justify-center app-muted" aria-label="Close">
+              <button id="closeCustomizerBtn" type="button"
+                class="w-8 h-8 rounded-full app-surface-2 flex items-center justify-center app-muted"
+                aria-label="Close">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
@@ -837,10 +1286,14 @@
             <div class="p-3 rounded-2xl app-surface-2 border space-y-2.5" style="border-color: var(--app-border);">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-extrabold">App Theme</span>
-                <div class="inline-flex p-0.5 rounded-xl app-surface border text-[11px] font-bold" style="border-color: var(--app-border);" id="inPhoneThemeBar">
-                  <button type="button" data-set-theme="frost" class="inphone-theme-btn px-2.5 py-1 rounded-lg transition">Frost</button>
-                  <button type="button" data-set-theme="amoled" class="inphone-theme-btn px-2.5 py-1 rounded-lg transition">AMOLED</button>
-                  <button type="button" data-set-theme="paper" class="inphone-theme-btn px-2.5 py-1 rounded-lg transition">Paper</button>
+                <div class="inline-flex p-0.5 rounded-xl app-surface border text-[11px] font-bold"
+                  style="border-color: var(--app-border);" id="inPhoneThemeBar">
+                  <button type="button" data-set-theme="frost"
+                    class="inphone-theme-btn px-2.5 py-1 rounded-lg transition">Frost</button>
+                  <button type="button" data-set-theme="amoled"
+                    class="inphone-theme-btn px-2.5 py-1 rounded-lg transition">AMOLED</button>
+                  <button type="button" data-set-theme="paper"
+                    class="inphone-theme-btn px-2.5 py-1 rounded-lg transition">Paper</button>
                 </div>
               </div>
               <div class="space-y-1.5">
@@ -849,13 +1302,22 @@
                   <span class="text-[10px] font-mono app-muted" id="inPhoneAnimLabel">Liquid Tide</span>
                 </div>
                 <div class="flex flex-wrap gap-1" id="inPhoneAnimRow">
-                  <button type="button" data-anim="liquid" class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Liquid Tide</button>
-                  <button type="button" data-anim="wave" class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Wavy</button>
-                  <button type="button" data-anim="ember" class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Candle</button>
-                  <button type="button" data-anim="ticks" class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Ticks</button>
-                  <button type="button" data-anim="segments" class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">5m Blocks</button>
-                  <button type="button" data-anim="shimmer" class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Beacon</button>
-                  <button type="button" data-anim="dots" class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Dots</button>
+                  <button type="button" data-anim="liquid"
+                    class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Liquid
+                    Tide</button>
+                  <button type="button" data-anim="wave"
+                    class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Wavy</button>
+                  <button type="button" data-anim="ember"
+                    class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Candle</button>
+                  <button type="button" data-anim="ticks"
+                    class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Ticks</button>
+                  <button type="button" data-anim="segments"
+                    class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">5m
+                    Blocks</button>
+                  <button type="button" data-anim="shimmer"
+                    class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Beacon</button>
+                  <button type="button" data-anim="dots"
+                    class="inphone-anim-btn px-2 py-1 rounded-lg text-[10px] font-bold border transition">Dots</button>
                 </div>
               </div>
             </div>
@@ -864,7 +1326,8 @@
             <div id="customizerSubjectList" class="flex flex-wrap gap-1.5"></div>
 
             <div class="flex items-center justify-center gap-2 py-2">
-              <div id="customizerPreviewBadge" class="px-4 py-1.5 rounded-xl text-sm font-extrabold text-white shadow-lg transition-all">HP Lab</div>
+              <div id="customizerPreviewBadge"
+                class="px-4 py-1.5 rounded-xl text-sm font-extrabold text-white shadow-lg transition-all">HP Lab</div>
               <span class="text-[9.5px] font-mono font-bold uppercase tracking-wider app-subtle">Preview</span>
             </div>
 
@@ -875,38 +1338,48 @@
 
             <div>
               <label class="block text-[11px] font-bold app-muted mb-1">Display Code (e.g. HP, HCI, SE)</label>
-              <input id="customizerLabelInput" type="text" maxlength="8" class="w-full h-10 px-3 rounded-xl app-surface-2 text-sm font-extrabold outline-none" />
+              <input id="customizerLabelInput" type="text" maxlength="8"
+                class="w-full h-10 px-3 rounded-xl app-surface-2 text-sm font-extrabold outline-none" />
             </div>
 
             <div class="flex gap-2 pt-1">
-              <button id="resetColorsBtn" type="button" class="h-11 px-3.5 rounded-xl app-surface-2 text-xs font-bold app-muted">Reset All</button>
-              <button id="saveSubjectStyleBtn" type="button" class="flex-1 h-11 rounded-xl text-white text-sm font-extrabold shadow-sm active:scale-[0.99] transition">Save Subject</button>
+              <button id="resetColorsBtn" type="button"
+                class="h-11 px-3.5 rounded-xl app-surface-2 text-xs font-bold app-muted">Reset All</button>
+              <button id="saveSubjectStyleBtn" type="button"
+                class="flex-1 h-11 rounded-xl text-white text-sm font-extrabold shadow-sm active:scale-[0.99] transition">Save
+                Subject</button>
             </div>
           </div>
         </div>
 
         <!-- Sheet 3: Batch Picker -->
-        <div id="batchSheet" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
+        <div id="batchSheet"
+          class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
           <div class="w-full app-surface border-t rounded-t-[28px] shadow-2xl p-5 space-y-4 animate-sheet">
             <div class="flex items-center justify-between">
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-wider app-subtle">6BTMA · Div F</div>
                 <h2 class="text-base font-extrabold">Select Batch</h2>
               </div>
-              <button id="closeBatchBtn" type="button" class="w-8 h-8 rounded-full app-surface-2 flex items-center justify-center app-muted" aria-label="Close">
+              <button id="closeBatchBtn" type="button"
+                class="w-8 h-8 rounded-full app-surface-2 flex items-center justify-center app-muted"
+                aria-label="Close">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-pick-batch="A1" class="batch-opt p-2.5 rounded-2xl border text-center transition">
+              <button type="button" data-pick-batch="A1"
+                class="batch-opt p-2.5 rounded-2xl border text-center transition">
                 <div class="text-xs font-extrabold">F1 / A1</div>
                 <div class="text-[10px] opacity-75">001–022</div>
               </button>
-              <button type="button" data-pick-batch="A2" class="batch-opt p-2.5 rounded-2xl border text-center transition">
+              <button type="button" data-pick-batch="A2"
+                class="batch-opt p-2.5 rounded-2xl border text-center transition">
                 <div class="text-xs font-extrabold">F2 / A2</div>
                 <div class="text-[10px] opacity-75">023–042</div>
               </button>
-              <button type="button" data-pick-batch="A3" class="batch-opt p-2.5 rounded-2xl border text-center transition">
+              <button type="button" data-pick-batch="A3"
+                class="batch-opt p-2.5 rounded-2xl border text-center transition">
                 <div class="text-xs font-extrabold">F3 / A3</div>
                 <div class="text-[10px] opacity-75">043–063</div>
               </button>
@@ -914,48 +1387,67 @@
             <div>
               <div class="text-xs font-bold app-muted mb-1.5">Tuesday HCI Lab</div>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-pick-hci="ALL" class="hci-opt py-2 rounded-xl border text-xs font-bold transition">Both</button>
-                <button type="button" data-pick-hci="HCI1" class="hci-opt py-2 rounded-xl border text-xs font-bold transition">HCI1 (SP)</button>
-                <button type="button" data-pick-hci="HCI2" class="hci-opt py-2 rounded-xl border text-xs font-bold transition">HCI2 (DR)</button>
+                <button type="button" data-pick-hci="ALL"
+                  class="hci-opt py-2 rounded-xl border text-xs font-bold transition">Both</button>
+                <button type="button" data-pick-hci="HCI1"
+                  class="hci-opt py-2 rounded-xl border text-xs font-bold transition">HCI1 (SP)</button>
+                <button type="button" data-pick-hci="HCI2"
+                  class="hci-opt py-2 rounded-xl border text-xs font-bold transition">HCI2 (DR)</button>
               </div>
             </div>
-            <button id="applyBatchBtn" type="button" class="w-full h-11 rounded-2xl bg-[#5B50E6] text-white text-sm font-extrabold">Save Batch</button>
+            <button id="applyBatchBtn" type="button"
+              class="w-full h-11 rounded-2xl bg-[#5B50E6] text-white text-sm font-extrabold">Save Batch</button>
           </div>
         </div>
 
         <!-- Sheet 4: Manage Custom Room Edits -->
-        <div id="manageEditsSheet" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
-          <div class="w-full app-surface border-t rounded-t-[28px] shadow-2xl p-5 space-y-3.5 max-h-[80%] overflow-y-auto animate-sheet">
+        <div id="manageEditsSheet"
+          class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
+          <div
+            class="w-full app-surface border-t rounded-t-[28px] shadow-2xl p-5 space-y-3.5 max-h-[80%] overflow-y-auto animate-sheet">
             <div class="flex items-center justify-between">
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-wider text-amber-500">Hidden Quick-Edit</div>
                 <h2 class="text-base font-extrabold">Room Overrides</h2>
               </div>
-              <button id="closeManageEditsBtn" type="button" class="w-8 h-8 rounded-full app-surface-2 flex items-center justify-center app-muted" aria-label="Close">
+              <button id="closeManageEditsBtn" type="button"
+                class="w-8 h-8 rounded-full app-surface-2 flex items-center justify-center app-muted"
+                aria-label="Close">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
-            <div class="flex items-center justify-between p-3 rounded-2xl app-surface-2 border" style="border-color: var(--app-border);">
+            <div class="flex items-center justify-between p-3 rounded-2xl app-surface-2 border"
+              style="border-color: var(--app-border);">
               <span class="text-xs font-bold">Quick-Edit Mode</span>
-              <button id="toggleEditModeBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold transition"></button>
+              <button id="toggleEditModeBtn" type="button"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold transition"></button>
             </div>
             <div id="manageOverridesList" class="space-y-2"></div>
-            <button id="resetAllEditsBtn" type="button" class="w-full h-10 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 text-xs font-bold">Reset All Rooms</button>
+            <button id="resetAllEditsBtn" type="button"
+              class="w-full h-10 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 text-xs font-bold">Reset
+              All Rooms</button>
           </div>
         </div>
 
         <!-- Sheet 5: Notification Settings (Toggle What to Enable / Disable) -->
-        <div id="notifSettingsSheet" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
-          <div class="w-full app-surface border-t rounded-t-[28px] shadow-2xl p-4 pb-5 space-y-3.5 max-h-[88%] overflow-y-auto no-scrollbar animate-sheet">
+        <div id="notifSettingsSheet"
+          class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[3px] flex items-end justify-center">
+          <div
+            class="w-full app-surface border-t rounded-t-[28px] shadow-2xl p-4 pb-5 space-y-3.5 max-h-[88%] overflow-y-auto no-scrollbar animate-sheet">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
-                <img src="data:image/png;base64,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" alt="TimeTable" class="w-9 h-9 rounded-xl object-cover shadow-sm shrink-0" />
+                <img
+                  src="data:image/png;base64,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"
+                  alt="TimeTable" class="w-9 h-9 rounded-xl object-cover shadow-sm shrink-0" />
                 <div>
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#F96945]">Android 16 · Controls</div>
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#F96945]">Android 16 · Controls
+                  </div>
                   <h2 class="text-base font-extrabold leading-tight">Notification Settings</h2>
                 </div>
               </div>
-              <button id="closeNotifSettingsBtn" type="button" class="w-8 h-8 rounded-full app-surface-2 flex items-center justify-center app-muted" aria-label="Close">
+              <button id="closeNotifSettingsBtn" type="button"
+                class="w-8 h-8 rounded-full app-surface-2 flex items-center justify-center app-muted"
+                aria-label="Close">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
@@ -973,17 +1465,21 @@
           <div class="px-5 pt-9 pb-2.5 flex items-center justify-between shrink-0">
             <div class="flex items-center gap-2">
               <span id="shadeClockText" class="text-[14px] font-mono font-bold tracking-tight">08:25</span>
-              <span id="shadeDateText" class="text-[11.5px] text-slate-500 dark:text-slate-400 font-medium">Fri, 1 Jan</span>
+              <span id="shadeDateText" class="text-[11.5px] text-slate-500 dark:text-slate-400 font-medium">Fri, 1
+                Jan</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="shadeToLockBtn" type="button" title="Lock Screen preview" class="h-7 px-2.5 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 text-[10.5px] font-bold flex items-center gap-1 transition">
+              <button id="shadeToLockBtn" type="button" title="Lock Screen preview"
+                class="h-7 px-2.5 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 text-[10.5px] font-bold flex items-center gap-1 transition">
                 <i data-lucide="lock" class="w-3 h-3"></i>
                 <span>Lock</span>
               </button>
-              <button id="shadeOpenSettingsBtn" type="button" title="Notification Settings" class="w-7 h-7 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 flex items-center justify-center transition">
+              <button id="shadeOpenSettingsBtn" type="button" title="Notification Settings"
+                class="w-7 h-7 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 flex items-center justify-center transition">
                 <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
               </button>
-              <button id="closeShadeBtn" type="button" title="Close Shade" class="w-7 h-7 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 flex items-center justify-center transition">
+              <button id="closeShadeBtn" type="button" title="Close Shade"
+                class="w-7 h-7 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 flex items-center justify-center transition">
                 <i data-lucide="x" class="w-3.5 h-3.5"></i>
               </button>
             </div>
@@ -991,18 +1487,25 @@
 
           <div id="notifShadeList" class="flex-1 overflow-y-auto no-scrollbar px-3.5 pb-4 space-y-2.5"></div>
 
-          <div class="px-5 py-3 border-t border-slate-900/10 dark:border-white/10 flex items-center justify-between shrink-0">
-            <button id="shadeManageBtn" type="button" class="text-[11px] font-bold text-[#5B50E6] dark:text-indigo-300 hover:opacity-80">Manage in Settings</button>
-            <button id="shadeClosePillBtn" type="button" class="px-4 py-1 rounded-full bg-slate-900/10 dark:bg-white/12 hover:bg-slate-900/15 dark:hover:bg-white/20 text-[11px] font-bold transition">Close Shade</button>
+          <div
+            class="px-5 py-3 border-t border-slate-900/10 dark:border-white/10 flex items-center justify-between shrink-0">
+            <button id="shadeManageBtn" type="button"
+              class="text-[11px] font-bold text-[#5B50E6] dark:text-indigo-300 hover:opacity-80">Manage in
+              Settings</button>
+            <button id="shadeClosePillBtn" type="button"
+              class="px-4 py-1 rounded-full bg-slate-900/10 dark:bg-white/12 hover:bg-slate-900/15 dark:hover:bg-white/20 text-[11px] font-bold transition">Close
+              Shade</button>
           </div>
         </div>
 
         <!-- Overlay 8: Android 16 Lock Screen with Promoted Live Update ProgressStyle (Theme-Adaptive) -->
-        <div id="lockScreenOverlay" class="hidden absolute inset-0 z-50 a16-lockscreen flex flex-col justify-between px-4 pt-10 pb-6 animate-fade">
+        <div id="lockScreenOverlay"
+          class="hidden absolute inset-0 z-50 a16-lockscreen flex flex-col justify-between px-4 pt-10 pb-6 animate-fade">
           <div class="space-y-4">
             <div class="text-center space-y-0.5 pt-2">
               <div id="lockDateText" class="text-[12.5px] font-semibold opacity-70 tracking-wide">Fri, 1 Jan</div>
-              <div id="lockClockText" class="text-[58px] font-extrabold font-mono leading-none tracking-tight">08:25</div>
+              <div id="lockClockText" class="text-[58px] font-extrabold font-mono leading-none tracking-tight">08:25
+              </div>
             </div>
 
             <div id="lockScreenCards" class="space-y-2.5 pt-2 max-h-[450px] overflow-y-auto no-scrollbar"></div>
@@ -1010,10 +1513,14 @@
 
           <div class="flex flex-col items-center gap-2 pt-3">
             <div class="flex items-center gap-2">
-              <button id="lockToShadeBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 border border-slate-900/10 dark:border-white/10 text-[11px] font-bold backdrop-blur-md transition">Open Shade</button>
-              <button id="lockToSettingsBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 border border-slate-900/10 dark:border-white/10 text-[11px] font-bold backdrop-blur-md transition">Settings</button>
+              <button id="lockToShadeBtn" type="button"
+                class="px-3.5 py-1.5 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 border border-slate-900/10 dark:border-white/10 text-[11px] font-bold backdrop-blur-md transition">Open
+                Shade</button>
+              <button id="lockToSettingsBtn" type="button"
+                class="px-3.5 py-1.5 rounded-full bg-slate-900/8 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/15 border border-slate-900/10 dark:border-white/10 text-[11px] font-bold backdrop-blur-md transition">Settings</button>
             </div>
-            <button id="unlockScreenBtn" type="button" class="w-40 py-2 rounded-full bg-slate-900 text-white dark:bg-white/15 dark:hover:bg-white/25 dark:border dark:border-white/15 text-[11.5px] font-extrabold tracking-wide backdrop-blur-md transition flex items-center justify-center gap-1.5 shadow-sm">
+            <button id="unlockScreenBtn" type="button"
+              class="w-40 py-2 rounded-full bg-slate-900 text-white dark:bg-white/15 dark:hover:bg-white/25 dark:border dark:border-white/15 text-[11.5px] font-extrabold tracking-wide backdrop-blur-md transition flex items-center justify-center gap-1.5 shadow-sm">
               <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
               <span>Unlock to App</span>
             </button>
@@ -1021,7 +1528,9 @@
         </div>
 
         <!-- In-Phone Toast -->
-        <div id="toast" class="hidden absolute top-12 left-1/2 -translate-x-1/2 z-[60] px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-[11px] font-bold shadow-lg whitespace-nowrap animate-fade"></div>
+        <div id="toast"
+          class="hidden absolute top-12 left-1/2 -translate-x-1/2 z-[60] px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-[11px] font-bold shadow-lg whitespace-nowrap animate-fade">
+        </div>
 
       </div>
     </div>
@@ -1029,7 +1538,8 @@
   </div>
 
   <!-- Floating Re-show Rim Button when in Fullscreen Mode -->
-  <button id="exitFullscreenBtn" style="display:none !important;" type="button" class="hidden fixed bottom-20 right-3 z-50 px-3 py-1.5 rounded-full bg-slate-900 text-white text-[11px] font-bold shadow-lg">
+  <button id="exitFullscreenBtn" style="display:none !important;" type="button"
+    class="hidden fixed bottom-20 right-3 z-50 px-3 py-1.5 rounded-full bg-slate-900 text-white text-[11px] font-bold shadow-lg">
     Show Phone Rim
   </button>
 
@@ -1070,24 +1580,24 @@
     }
 
     const COLOR_SWATCHES = [
-      { id: 'orange',  hex: '#F26044', hex2: '#FF7D5C', soft: '#FFEDD5', softBorder: '#FDBA74', text: '#9A3412', neon: '#FB923C', paper: '#F6DDD0', paperBorder: '#D98A63', paperText: '#7C2D12' },
-      { id: 'blue',    hex: '#4F7DF3', hex2: '#6492FF', soft: '#DBEAFE', softBorder: '#93C5FD', text: '#1E40AF', neon: '#60A5FA', paper: '#DAE5F2', paperBorder: '#7AA0C9', paperText: '#1E3A5F' },
-      { id: 'cyan',    hex: '#0D9488', hex2: '#14B8A6', soft: '#CCFBF1', softBorder: '#5EEAD4', text: '#115E59', neon: '#2DD4BF', paper: '#D4EAEB', paperBorder: '#6EB0B5', paperText: '#164E63' },
+      { id: 'orange', hex: '#F26044', hex2: '#FF7D5C', soft: '#FFEDD5', softBorder: '#FDBA74', text: '#9A3412', neon: '#FB923C', paper: '#F6DDD0', paperBorder: '#D98A63', paperText: '#7C2D12' },
+      { id: 'blue', hex: '#4F7DF3', hex2: '#6492FF', soft: '#DBEAFE', softBorder: '#93C5FD', text: '#1E40AF', neon: '#60A5FA', paper: '#DAE5F2', paperBorder: '#7AA0C9', paperText: '#1E3A5F' },
+      { id: 'cyan', hex: '#0D9488', hex2: '#14B8A6', soft: '#CCFBF1', softBorder: '#5EEAD4', text: '#115E59', neon: '#2DD4BF', paper: '#D4EAEB', paperBorder: '#6EB0B5', paperText: '#164E63' },
       { id: 'emerald', hex: '#10B981', hex2: '#34D399', soft: '#D1FAE5', softBorder: '#6EE7B7', text: '#065F46', neon: '#34D399', paper: '#D8EBD9', paperBorder: '#7DB084', paperText: '#14532D' },
-      { id: 'violet',  hex: '#8B5CF6', hex2: '#A78BFA', soft: '#EDE9FE', softBorder: '#C4B5FD', text: '#5B21B6', neon: '#A78BFA', paper: '#E8E0F2', paperBorder: '#A38EC4', paperText: '#4C1D95' },
-      { id: 'indigo',  hex: '#5B50E6', hex2: '#746AF2', soft: '#E0E7FF', softBorder: '#A5B4FC', text: '#3730A3', neon: '#818CF8', paper: '#DFE2F5', paperBorder: '#8D95C9', paperText: '#312E81' },
-      { id: 'rose',    hex: '#E11D48', hex2: '#F43F5E', soft: '#FFE4E6', softBorder: '#FDA4AF', text: '#9F1239', neon: '#FB7185', paper: '#F5DCE0', paperBorder: '#D48A95', paperText: '#881337' },
-      { id: 'amber',   hex: '#D97706', hex2: '#F59E0B', soft: '#FEF3C7', softBorder: '#FCD34D', text: '#92400E', neon: '#FBBF24', paper: '#F3E5C8', paperBorder: '#CCA764', paperText: '#78350F' }
+      { id: 'violet', hex: '#8B5CF6', hex2: '#A78BFA', soft: '#EDE9FE', softBorder: '#C4B5FD', text: '#5B21B6', neon: '#A78BFA', paper: '#E8E0F2', paperBorder: '#A38EC4', paperText: '#4C1D95' },
+      { id: 'indigo', hex: '#5B50E6', hex2: '#746AF2', soft: '#E0E7FF', softBorder: '#A5B4FC', text: '#3730A3', neon: '#818CF8', paper: '#DFE2F5', paperBorder: '#8D95C9', paperText: '#312E81' },
+      { id: 'rose', hex: '#E11D48', hex2: '#F43F5E', soft: '#FFE4E6', softBorder: '#FDA4AF', text: '#9F1239', neon: '#FB7185', paper: '#F5DCE0', paperBorder: '#D48A95', paperText: '#881337' },
+      { id: 'amber', hex: '#D97706', hex2: '#F59E0B', soft: '#FEF3C7', softBorder: '#FCD34D', text: '#92400E', neon: '#FBBF24', paper: '#F3E5C8', paperBorder: '#CCA764', paperText: '#78350F' }
     ];
 
     const DEFAULT_SUBJECTS = {
-      'CC':     { name: 'Cloud Computing',          swatch: 'emerald', label: 'CC',  icon: 'cloud' },
-      'SE':     { name: 'Software Engineering',     swatch: 'blue',    label: 'SE',  icon: 'code-2' },
-      'HP':     { name: 'Hardware Programming',     swatch: 'orange',  label: 'HP',  icon: 'cpu' },
-      'ASD':    { name: 'Agile Software Dev.',      swatch: 'amber',   label: 'ASD', icon: 'git-branch' },
-      'HCI':    { name: 'Human-Computer Interface', swatch: 'violet',  label: 'HCI', icon: 'layout-grid' },
-      'MP':     { name: 'Minor Project',            swatch: 'rose',    label: 'MP',  icon: 'compass' },
-      'C2C-II': { name: 'Campus to Corporate – II', swatch: 'cyan',    label: 'C2C', icon: 'briefcase' }
+      'CC': { name: 'Cloud Computing', swatch: 'emerald', label: 'CC', icon: 'cloud' },
+      'SE': { name: 'Software Engineering', swatch: 'blue', label: 'SE', icon: 'code-2' },
+      'HP': { name: 'Hardware Programming', swatch: 'orange', label: 'HP', icon: 'cpu' },
+      'ASD': { name: 'Agile Software Dev.', swatch: 'amber', label: 'ASD', icon: 'git-branch' },
+      'HCI': { name: 'Human-Computer Interface', swatch: 'violet', label: 'HCI', icon: 'layout-grid' },
+      'MP': { name: 'Minor Project', swatch: 'rose', label: 'MP', icon: 'compass' },
+      'C2C-II': { name: 'Campus to Corporate – II', swatch: 'cyan', label: 'C2C', icon: 'briefcase' }
     };
 
     const FACULTY_NAMES = {
@@ -1107,60 +1617,60 @@
     const AFTERNOON_TIMES = ['12:35', '1:30', '2:25', '3:20'];
 
     const SCENARIOS = {
-      live_now:     { day: 'FRI', mins: 8 * 60 + 25,  dateLabel: 'Friday 1 Jan',   clock: '08:25' },
-      short_break:  { day: 'MON', mins: 9 * 60 + 40,  dateLabel: 'Monday 4 Jan',   clock: '09:40' },
-      lunch:        { day: 'TUE', mins: 12 * 60 + 5,  dateLabel: 'Tuesday 5 Jan',  clock: '12:05' },
-      free_gap:     { day: 'WED', mins: 13 * 60 + 45, dateLabel: 'Wednesday 6 Jan',clock: '01:45' },
-      before_class: { day: 'MON', mins: 7 * 60 + 15,  dateLabel: 'Monday 4 Jan',   clock: '07:15' },
-      day_done:     { day: 'MON', mins: 15 * 60 + 30, dateLabel: 'Monday 4 Jan',   clock: '03:30' },
-      weekend:      { day: 'SAT', mins: 11 * 60 + 0,  dateLabel: 'Saturday 2 Jan', clock: '11:00' }
+      live_now: { day: 'FRI', mins: 8 * 60 + 25, dateLabel: 'Friday 1 Jan', clock: '08:25' },
+      short_break: { day: 'MON', mins: 9 * 60 + 40, dateLabel: 'Monday 4 Jan', clock: '09:40' },
+      lunch: { day: 'TUE', mins: 12 * 60 + 5, dateLabel: 'Tuesday 5 Jan', clock: '12:05' },
+      free_gap: { day: 'WED', mins: 13 * 60 + 45, dateLabel: 'Wednesday 6 Jan', clock: '01:45' },
+      before_class: { day: 'MON', mins: 7 * 60 + 15, dateLabel: 'Monday 4 Jan', clock: '07:15' },
+      day_done: { day: 'MON', mins: 15 * 60 + 30, dateLabel: 'Monday 4 Jan', clock: '03:30' },
+      weekend: { day: 'SAT', mins: 11 * 60 + 0, dateLabel: 'Saturday 2 Jan', clock: '11:00' }
     };
 
     const BASE_TIMETABLE = [
       // MON
-      { id: 'm1',  day: 'MON', start: '07:45', end: '08:40', col: 1, span: 1, hours: 1, subject: 'CC',     type: 'Lecture',  faculty: 'VKP',  room: 'W405',  batch: 'ALL', hciBatch: null },
-      { id: 'm4',  day: 'MON', start: '08:40', end: '09:35', col: 2, span: 1, hours: 1, subject: 'HCI',    type: 'Elective', faculty: 'DR',   room: 'W406',  batch: 'ALL', hciBatch: 'ALL' },
-      { id: 'm6',  day: 'MON', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'CC',     type: 'Lab',      faculty: 'AS',   room: 'W5066', batch: 'A1',  hciBatch: null },
-      { id: 'm7',  day: 'MON', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'SE',     type: 'Lab',      faculty: 'DB',   room: 'W5112', batch: 'A2',  hciBatch: null },
-      { id: 'm8',  day: 'MON', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'HP',     type: 'Lab',      faculty: 'BU',   room: 'W5063', batch: 'A3',  hciBatch: null },
-      { id: 'm9',  day: 'MON', start: '12:35', end: '13:30', col: 6, span: 1, hours: 1, subject: 'ASD',    type: 'Lecture',  faculty: 'DV',   room: 'W402',  batch: 'ALL', hciBatch: null },
-      { id: 'm10', day: 'MON', start: '13:30', end: '14:25', col: 7, span: 1, hours: 1, subject: 'ASD',    type: 'Lecture',  faculty: 'DV',   room: 'W402',  batch: 'ALL', hciBatch: null },
+      { id: 'm1', day: 'MON', start: '07:45', end: '08:40', col: 1, span: 1, hours: 1, subject: 'CC', type: 'Lecture', faculty: 'VKP', room: 'W405', batch: 'ALL', hciBatch: null },
+      { id: 'm4', day: 'MON', start: '08:40', end: '09:35', col: 2, span: 1, hours: 1, subject: 'HCI', type: 'Elective', faculty: 'DR', room: 'W406', batch: 'ALL', hciBatch: 'ALL' },
+      { id: 'm6', day: 'MON', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'CC', type: 'Lab', faculty: 'AS', room: 'W5066', batch: 'A1', hciBatch: null },
+      { id: 'm7', day: 'MON', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'SE', type: 'Lab', faculty: 'DB', room: 'W5112', batch: 'A2', hciBatch: null },
+      { id: 'm8', day: 'MON', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'HP', type: 'Lab', faculty: 'BU', room: 'W5063', batch: 'A3', hciBatch: null },
+      { id: 'm9', day: 'MON', start: '12:35', end: '13:30', col: 6, span: 1, hours: 1, subject: 'ASD', type: 'Lecture', faculty: 'DV', room: 'W402', batch: 'ALL', hciBatch: null },
+      { id: 'm10', day: 'MON', start: '13:30', end: '14:25', col: 7, span: 1, hours: 1, subject: 'ASD', type: 'Lecture', faculty: 'DV', room: 'W402', batch: 'ALL', hciBatch: null },
       // TUE
-      { id: 't6',  day: 'TUE', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HCI',    type: 'Lab',      faculty: 'SP',   room: 'W5064', batch: 'ALL', hciBatch: 'HCI1' },
-      { id: 't7',  day: 'TUE', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HCI',    type: 'Lab',      faculty: 'DR',   room: 'W5065', batch: 'ALL', hciBatch: 'HCI2' },
-      { id: 't11', day: 'TUE', start: '09:50', end: '10:45', col: 3, span: 1, hours: 1, subject: 'HCI',    type: 'Elective', faculty: 'DR',   room: 'W406',  batch: 'ALL', hciBatch: 'ALL' },
-      { id: 't15', day: 'TUE', start: '10:45', end: '11:40', col: 4, span: 1, hours: 1, subject: 'CC',     type: 'Lecture',  faculty: 'VKP',  room: 'W405',  batch: 'ALL', hciBatch: null },
-      { id: 't16', day: 'TUE', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'ASD',    type: 'Lab',      faculty: 'DV',   room: 'W507',  batch: 'A1',  hciBatch: null },
-      { id: 't17', day: 'TUE', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'ASD',    type: 'Lab',      faculty: 'MP',   room: 'W5064', batch: 'A2',  hciBatch: null },
-      { id: 't18', day: 'TUE', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'ASD',    type: 'Lab',      faculty: 'SKD',  room: 'W5065', batch: 'A3',  hciBatch: null },
+      { id: 't6', day: 'TUE', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HCI', type: 'Lab', faculty: 'SP', room: 'W5064', batch: 'ALL', hciBatch: 'HCI1' },
+      { id: 't7', day: 'TUE', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HCI', type: 'Lab', faculty: 'DR', room: 'W5065', batch: 'ALL', hciBatch: 'HCI2' },
+      { id: 't11', day: 'TUE', start: '09:50', end: '10:45', col: 3, span: 1, hours: 1, subject: 'HCI', type: 'Elective', faculty: 'DR', room: 'W406', batch: 'ALL', hciBatch: 'ALL' },
+      { id: 't15', day: 'TUE', start: '10:45', end: '11:40', col: 4, span: 1, hours: 1, subject: 'CC', type: 'Lecture', faculty: 'VKP', room: 'W405', batch: 'ALL', hciBatch: null },
+      { id: 't16', day: 'TUE', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'ASD', type: 'Lab', faculty: 'DV', room: 'W507', batch: 'A1', hciBatch: null },
+      { id: 't17', day: 'TUE', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'ASD', type: 'Lab', faculty: 'MP', room: 'W5064', batch: 'A2', hciBatch: null },
+      { id: 't18', day: 'TUE', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'ASD', type: 'Lab', faculty: 'SKD', room: 'W5065', batch: 'A3', hciBatch: null },
       // WED
-      { id: 'w1',  day: 'WED', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HP',     type: 'Lab',      faculty: 'AC',   room: 'W5065', batch: 'A1',  hciBatch: null },
-      { id: 'w2',  day: 'WED', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'CC',     type: 'Lab',      faculty: 'AS',   room: 'W503',  batch: 'A2',  hciBatch: null },
-      { id: 'w3',  day: 'WED', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'SE',     type: 'Lab',      faculty: 'RD',   room: 'W5013', batch: 'A3',  hciBatch: null },
-      { id: 'w4',  day: 'WED', start: '09:50', end: '10:45', col: 3, span: 1, hours: 1, subject: 'CC',     type: 'Lecture',  faculty: 'VKP',  room: 'W405',  batch: 'ALL', hciBatch: null },
-      { id: 'w5',  day: 'WED', start: '10:45', end: '11:40', col: 4, span: 1, hours: 1, subject: 'SE',     type: 'Lecture',  faculty: 'RD',   room: 'W405',  batch: 'ALL', hciBatch: null },
-      { id: 'w6',  day: 'WED', start: '12:35', end: '13:30', col: 6, span: 1, hours: 1, subject: 'ASD',    type: 'Lecture',  faculty: 'DV',   room: 'W402',  batch: 'ALL', hciBatch: null },
-      { id: 'w7',  day: 'WED', start: '14:25', end: '16:15', col: 8, span: 2, hours: 2, subject: 'MP',     type: 'Project',  faculty: 'VKC',  room: 'W5111', batch: 'A1',  hciBatch: null },
-      { id: 'w8',  day: 'WED', start: '14:25', end: '16:15', col: 8, span: 2, hours: 2, subject: 'MP',     type: 'Project',  faculty: 'MNR',  room: 'W5112', batch: 'A2',  hciBatch: null },
-      { id: 'w9',  day: 'WED', start: '14:25', end: '16:15', col: 8, span: 2, hours: 2, subject: 'MP',     type: 'Project',  faculty: 'AK',   room: 'W503',  batch: 'A3',  hciBatch: null },
+      { id: 'w1', day: 'WED', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HP', type: 'Lab', faculty: 'AC', room: 'W5065', batch: 'A1', hciBatch: null },
+      { id: 'w2', day: 'WED', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'CC', type: 'Lab', faculty: 'AS', room: 'W503', batch: 'A2', hciBatch: null },
+      { id: 'w3', day: 'WED', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'SE', type: 'Lab', faculty: 'RD', room: 'W5013', batch: 'A3', hciBatch: null },
+      { id: 'w4', day: 'WED', start: '09:50', end: '10:45', col: 3, span: 1, hours: 1, subject: 'CC', type: 'Lecture', faculty: 'VKP', room: 'W405', batch: 'ALL', hciBatch: null },
+      { id: 'w5', day: 'WED', start: '10:45', end: '11:40', col: 4, span: 1, hours: 1, subject: 'SE', type: 'Lecture', faculty: 'RD', room: 'W405', batch: 'ALL', hciBatch: null },
+      { id: 'w6', day: 'WED', start: '12:35', end: '13:30', col: 6, span: 1, hours: 1, subject: 'ASD', type: 'Lecture', faculty: 'DV', room: 'W402', batch: 'ALL', hciBatch: null },
+      { id: 'w7', day: 'WED', start: '14:25', end: '16:15', col: 8, span: 2, hours: 2, subject: 'MP', type: 'Project', faculty: 'VKC', room: 'W5111', batch: 'A1', hciBatch: null },
+      { id: 'w8', day: 'WED', start: '14:25', end: '16:15', col: 8, span: 2, hours: 2, subject: 'MP', type: 'Project', faculty: 'MNR', room: 'W5112', batch: 'A2', hciBatch: null },
+      { id: 'w9', day: 'WED', start: '14:25', end: '16:15', col: 8, span: 2, hours: 2, subject: 'MP', type: 'Project', faculty: 'AK', room: 'W503', batch: 'A3', hciBatch: null },
       // THU
-      { id: 'th1', day: 'THU', start: '07:45', end: '08:40', col: 1, span: 1, hours: 1, subject: 'HP',     type: 'Lecture',  faculty: 'UDP',  room: 'W405',  batch: 'ALL', hciBatch: null },
-      { id: 'th2', day: 'THU', start: '08:40', end: '09:35', col: 2, span: 1, hours: 1, subject: 'SE',     type: 'Lecture',  faculty: 'RD',   room: 'W405',  batch: 'ALL', hciBatch: null },
-      { id: 'th3', day: 'THU', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'MP',     type: 'Project',  faculty: 'NS',   room: 'W5011', batch: 'A1',  hciBatch: null },
-      { id: 'th4', day: 'THU', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'MP',     type: 'Project',  faculty: 'ADP',  room: 'W5012', batch: 'A2',  hciBatch: null },
-      { id: 'th5', day: 'THU', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'MP',     type: 'Project',  faculty: 'JH',   room: 'W5013', batch: 'A3',  hciBatch: null },
-      { id: 'th6', day: 'THU', start: '12:35', end: '13:30', col: 6, span: 1, hours: 1, subject: 'C2C-II', type: 'C2C-II',   faculty: 'VKC',  room: 'W402',  batch: 'ALL', hciBatch: null },
-      { id: 'th7', day: 'THU', start: '13:30', end: '14:25', col: 7, span: 1, hours: 1, subject: 'C2C-II', type: 'C2C-II',   faculty: 'VKC',  room: 'W402',  batch: 'ALL', hciBatch: null },
+      { id: 'th1', day: 'THU', start: '07:45', end: '08:40', col: 1, span: 1, hours: 1, subject: 'HP', type: 'Lecture', faculty: 'UDP', room: 'W405', batch: 'ALL', hciBatch: null },
+      { id: 'th2', day: 'THU', start: '08:40', end: '09:35', col: 2, span: 1, hours: 1, subject: 'SE', type: 'Lecture', faculty: 'RD', room: 'W405', batch: 'ALL', hciBatch: null },
+      { id: 'th3', day: 'THU', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'MP', type: 'Project', faculty: 'NS', room: 'W5011', batch: 'A1', hciBatch: null },
+      { id: 'th4', day: 'THU', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'MP', type: 'Project', faculty: 'ADP', room: 'W5012', batch: 'A2', hciBatch: null },
+      { id: 'th5', day: 'THU', start: '09:50', end: '11:40', col: 3, span: 2, hours: 2, subject: 'MP', type: 'Project', faculty: 'JH', room: 'W5013', batch: 'A3', hciBatch: null },
+      { id: 'th6', day: 'THU', start: '12:35', end: '13:30', col: 6, span: 1, hours: 1, subject: 'C2C-II', type: 'C2C-II', faculty: 'VKC', room: 'W402', batch: 'ALL', hciBatch: null },
+      { id: 'th7', day: 'THU', start: '13:30', end: '14:25', col: 7, span: 1, hours: 1, subject: 'C2C-II', type: 'C2C-II', faculty: 'VKC', room: 'W402', batch: 'ALL', hciBatch: null },
       // FRI
-      { id: 'f1',  day: 'FRI', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HP',     type: 'Lab',      faculty: 'PJ',   room: 'W5067', batch: 'A1',  hciBatch: null },
-      { id: 'f2',  day: 'FRI', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HP',     type: 'Lab',      faculty: 'TAMC', room: 'W5065', batch: 'A2',  hciBatch: null },
-      { id: 'f3',  day: 'FRI', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HP',     type: 'Lab',      faculty: 'TR',   room: 'W5064', batch: 'A3',  hciBatch: null },
-      { id: 'f4',  day: 'FRI', start: '09:50', end: '10:45', col: 3, span: 1, hours: 1, subject: 'SE',     type: 'Lecture',  faculty: 'RD',   room: 'W405',  batch: 'ALL', hciBatch: null },
-      { id: 'f5',  day: 'FRI', start: '10:45', end: '11:40', col: 4, span: 1, hours: 1, subject: 'HP',     type: 'Lecture',  faculty: 'UDP',  room: 'W405',  batch: 'ALL', hciBatch: null },
-      { id: 'f6',  day: 'FRI', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'SE',     type: 'Lab',      faculty: 'DS',   room: 'W409',  batch: 'A1',  hciBatch: null },
-      { id: 'f7',  day: 'FRI', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'HP',     type: 'Lab',      faculty: 'UDP',  room: 'W5065', batch: 'A2',  hciBatch: null },
-      { id: 'f8',  day: 'FRI', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'CC',     type: 'Lab',      faculty: 'VKP',  room: 'W508',  batch: 'A3',  hciBatch: null },
-      { id: 'f9',  day: 'FRI', start: '14:25', end: '15:20', col: 8, span: 1, hours: 1, subject: 'HCI',    type: 'Elective', faculty: 'DR',   room: 'W406',  batch: 'ALL', hciBatch: 'ALL' }
+      { id: 'f1', day: 'FRI', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HP', type: 'Lab', faculty: 'PJ', room: 'W5067', batch: 'A1', hciBatch: null },
+      { id: 'f2', day: 'FRI', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HP', type: 'Lab', faculty: 'TAMC', room: 'W5065', batch: 'A2', hciBatch: null },
+      { id: 'f3', day: 'FRI', start: '07:45', end: '09:35', col: 1, span: 2, hours: 2, subject: 'HP', type: 'Lab', faculty: 'TR', room: 'W5064', batch: 'A3', hciBatch: null },
+      { id: 'f4', day: 'FRI', start: '09:50', end: '10:45', col: 3, span: 1, hours: 1, subject: 'SE', type: 'Lecture', faculty: 'RD', room: 'W405', batch: 'ALL', hciBatch: null },
+      { id: 'f5', day: 'FRI', start: '10:45', end: '11:40', col: 4, span: 1, hours: 1, subject: 'HP', type: 'Lecture', faculty: 'UDP', room: 'W405', batch: 'ALL', hciBatch: null },
+      { id: 'f6', day: 'FRI', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'SE', type: 'Lab', faculty: 'DS', room: 'W409', batch: 'A1', hciBatch: null },
+      { id: 'f7', day: 'FRI', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'HP', type: 'Lab', faculty: 'UDP', room: 'W5065', batch: 'A2', hciBatch: null },
+      { id: 'f8', day: 'FRI', start: '12:35', end: '14:25', col: 6, span: 2, hours: 2, subject: 'CC', type: 'Lab', faculty: 'VKP', room: 'W508', batch: 'A3', hciBatch: null },
+      { id: 'f9', day: 'FRI', start: '14:25', end: '15:20', col: 8, span: 1, hours: 1, subject: 'HCI', type: 'Elective', faculty: 'DR', room: 'W406', batch: 'ALL', hciBatch: 'ALL' }
     ];
 
     // ==============================================
@@ -1232,16 +1742,51 @@
           state.notifPrefs = { ...state.notifPrefs, ...saved.notifPrefs };
         }
       }
-    } catch (e) {}
+    } catch (e) { }
+
+    // Reminders for the next 14 days (read by native-bridge.ts)
+    window.__reminderList = () => {
+      const p = state.notifPrefs, out = [], now = Date.now();
+      if (!p.master) return out;
+      const codes = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const slotsOn = d => getMySlots().filter(s => s.day === codes[d.getDay()]).sort((a, b) => toMins(a.start) - toMins(b.start));
+      const name = s => getSubjectStyle(s.subject).label + (s.type === 'Lab' ? ' Lab' : '');
+      const atTime = (d, mins) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, mins).getTime();
+      const digest = /(\d+):(\d+)\s*(AM|PM)/i.exec(p.digestTime || '');
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(); d.setDate(d.getDate() + i);
+        if (p.beforeClass) slotsOn(d).forEach((s, n) => {
+          const at = atTime(d, toMins(s.start) - p.leadMins);
+          const due = state.tasks.filter(t => !t.done && t.subject === s.subject).length;
+          if (at > now) out.push({
+            id: 1000 + i * 20 + n, at, channelId: 'homework_alerts',
+            title: `${name(s)} in ${p.leadMins}m · ${s.room}`,
+            body: `${fmt12(s.start)} – ${fmt12(s.end)} · ${s.faculty}` + (due ? ` · ${due} task(s) pending` : '')
+          });
+        });
+        const next = new Date(d); next.setDate(d.getDate() + 1);
+        const tomorrow = slotsOn(next);
+        if (p.nightDigest && digest && tomorrow.length) {
+          const at = atTime(d, (Number(digest[1]) % 12 + (/pm/i.test(digest[3]) ? 12 : 0)) * 60 + Number(digest[2]));
+          if (at > now) out.push({
+            id: 5000 + i, at, channelId: 'night_digest',
+            title: `Tomorrow: ${tomorrow.length} classes from ${fmt12(tomorrow[0].start)}`,
+            body: tomorrow.map(name).join(', ')
+          });
+        }
+      }
+      return out;
+    };
 
     function saveState() {
+      setTimeout(() => window.__syncReminders?.(), 0);
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify({
           batch: state.batch, hciBatch: state.hciBatch, theme: state.theme, progressAnim: state.progressAnim, navMode: state.navMode,
           editMode: state.editMode, overrides: state.overrides, subjectPrefs: state.subjectPrefs, tasks: state.tasks,
           notifPrefs: state.notifPrefs
         }));
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // ==============================================
@@ -1314,7 +1859,7 @@
     }
 
     function esc(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     function mergeSlot(base) {
@@ -1380,11 +1925,10 @@
       // Scenario Dock styles
       document.querySelectorAll('.sim-btn').forEach(btn => {
         const active = btn.dataset.sim === state.simMode;
-        btn.className = `sim-btn p-2 rounded-xl border text-left transition ${
-          active
+        btn.className = `sim-btn p-2 rounded-xl border text-left transition ${active
             ? 'bg-slate-950 text-white border-slate-950 dark:bg-[#5B50E6] dark:border-[#5B50E6]'
             : 'bg-slate-50 dark:bg-white/5 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-slate-300'
-        }`;
+          }`;
       });
 
       const b3 = document.getElementById('navMode3Btn');
@@ -1401,19 +1945,17 @@
 
       document.querySelectorAll('.anim-btn').forEach(btn => {
         const active = btn.dataset.anim === state.progressAnim;
-        btn.className = `anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition ${
-          active
+        btn.className = `anim-btn px-2 py-1 rounded-lg text-[10.5px] font-bold border transition ${active
             ? 'bg-[#5B50E6] text-white border-[#5B50E6]'
             : 'bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-slate-300'
-        }`;
+          }`;
       });
       const creepBtn = document.getElementById('toggleCreepBtn');
       creepBtn.textContent = state.slowCreep ? 'Slow Creep: ON' : 'Slow Creep: OFF';
-      creepBtn.className = `text-[10px] font-bold px-2 py-0.5 rounded-md border transition ${
-        state.slowCreep
+      creepBtn.className = `text-[10px] font-bold px-2 py-0.5 rounded-md border transition ${state.slowCreep
           ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30'
           : 'bg-slate-100 dark:bg-white/10 text-slate-500 border-slate-200 dark:border-white/10'
-      }`;
+        }`;
 
       const sysNav = document.getElementById('simSysNav');
       sysNav.style.backgroundColor = 'var(--app-surface)';
@@ -1439,9 +1981,8 @@
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.nav === state.view;
-        btn.className = `nav-tab relative flex flex-col items-center justify-center gap-0.5 h-12 transition ${
-          active ? 'text-[#5B50E6] dark:text-indigo-400' : 'app-subtle'
-        }`;
+        btn.className = `nav-tab relative flex flex-col items-center justify-center gap-0.5 h-12 transition ${active ? 'text-[#5B50E6] dark:text-indigo-400' : 'app-subtle'
+          }`;
         const ind = btn.querySelector('.nav-indicator');
         if (ind) ind.classList.toggle('hidden', !active);
       });
@@ -1532,9 +2073,8 @@
         for (let i = 0; i < total; i++) {
           const done = i < activeIdx;
           const isLead = i === activeIdx;
-          dots += `<span class="rounded-full transition-all ${
-            isLead ? 'w-[7px] h-[7px] bg-white dot-lead shadow-[0_0_8px_#fff]' : done ? 'w-[5px] h-[5px] bg-white/90' : 'w-[4px] h-[4px] bg-white/28'
-          }"></span>`;
+          dots += `<span class="rounded-full transition-all ${isLead ? 'w-[7px] h-[7px] bg-white dot-lead shadow-[0_0_8px_#fff]' : done ? 'w-[5px] h-[5px] bg-white/90' : 'w-[4px] h-[4px] bg-white/28'
+            }"></span>`;
         }
         return `<div class="mt-4 h-[16px] w-full flex items-center justify-between px-0.5">${dots}</div>`;
       }
@@ -1722,9 +2262,8 @@
 
       document.querySelectorAll('.mini-day-btn').forEach(btn => {
         const active = btn.dataset.day === state.day;
-        btn.className = `mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center ${
-          active ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 shadow-2xs' : 'app-surface border app-muted'
-        }`;
+        btn.className = `mini-day-btn w-6 h-6 rounded-lg text-[10px] font-bold transition flex items-center justify-center ${active ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 shadow-2xs' : 'app-surface border app-muted'
+          }`;
       });
 
       const daySlots = mySlots.filter(s => s.day === state.day).sort((a, b) => a.col - b.col);
@@ -1858,8 +2397,7 @@
       document.getElementById('weekDayHeaders').innerHTML = `<div></div>` + DAYS.map(d => {
         const isToday = d === clk.day;
         return `
-          <div class="text-center py-1 rounded-lg text-[10px] font-extrabold tracking-wide ${
-            isToday ? 'bg-[#5B50E6] text-white shadow-xs' : 'app-muted'
+          <div class="text-center py-1 rounded-lg text-[10px] font-extrabold tracking-wide ${isToday ? 'bg-[#5B50E6] text-white shadow-xs' : 'app-muted'
           }">${d}</div>`;
       }).join('');
 
@@ -1897,8 +2435,8 @@
                     <div class="flex items-start justify-between gap-0.5 w-full">
                       <span class="text-[9.5px] font-extrabold leading-[1.12] tracking-tight break-words">${esc(shortTitle)}</span>
                       ${isLive
-                        ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0 mt-0.5"></span>`
-                        : `<span class="opacity-75 shrink-0 mt-0.5">${subjectIconSvg(first.subject, 11)}</span>`}
+                    ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0 mt-0.5"></span>`
+                    : `<span class="opacity-75 shrink-0 mt-0.5">${subjectIconSvg(first.subject, 11)}</span>`}
                     </div>
                     <div class="w-full">
                       <div class="text-[8.5px] font-mono font-bold opacity-80 leading-tight truncate">${esc(first.room)}</div>
@@ -1910,14 +2448,14 @@
                 cells += `
                   <div style="grid-column:${gridCol}; grid-row:${r} / span ${maxSpan};" class="flex flex-col gap-1">
                     ${matching.map(m => {
-                      const subj = getSubjectStyle(m.subject);
-                      const pillStyle = getPillInlineStyle(subj, isLive);
-                      return `
+                  const subj = getSubjectStyle(m.subject);
+                  const pillStyle = getPillInlineStyle(subj, isLive);
+                  return `
                         <button type="button" data-open-slot="${m.id}" style="${pillStyle}" class="flex-1 rounded-[9px] px-1 py-0.5 text-left flex flex-col justify-center active:scale-[0.96] transition">
                           <span class="text-[9px] font-extrabold leading-tight">${esc(m.hciBatch || subj.label)}</span>
                           <span class="text-[8px] font-mono font-bold opacity-80 leading-tight">${esc(m.room)}</span>
                         </button>`;
-                    }).join('')}
+                }).join('')}
                   </div>`;
               }
               r += maxSpan;
@@ -1935,18 +2473,18 @@
       }
 
       buildHalfMatrix('weekMorningGrid', [
-        { label: '7:45',  y: 2,   ty: '0%' },
-        { label: '8:40',  y: 54,  ty: '-50%' },
-        { label: '9:50',  y: 110, ty: '-50%' },
+        { label: '7:45', y: 2, ty: '0%' },
+        { label: '8:40', y: 54, ty: '-50%' },
+        { label: '9:50', y: 110, ty: '-50%' },
         { label: '10:45', y: 166, ty: '-50%' },
         { label: '11:40', y: 223, ty: '-50%' }
       ], 1);
       buildHalfMatrix('weekAfternoonGrid', [
-        { label: '12:35', y: -3,  ty: '-50%' },
-        { label: '1:30',  y: 54,  ty: '-50%' },
-        { label: '2:25',  y: 110, ty: '-50%' },
-        { label: '3:20',  y: 166, ty: '-50%' },
-        { label: '4:15',  y: 218, ty: '-100%' }
+        { label: '12:35', y: -3, ty: '-50%' },
+        { label: '1:30', y: 54, ty: '-50%' },
+        { label: '2:25', y: 110, ty: '-50%' },
+        { label: '3:20', y: 166, ty: '-50%' },
+        { label: '4:15', y: 218, ty: '-100%' }
       ], 6);
     }
 
@@ -1960,8 +2498,7 @@
         const st = DEFAULT_SUBJECTS[k] ? getSubjectStyle(k) : null;
         const dot = st ? st.color : '#6366F1';
         return `
-          <button type="button" data-task-subj="${k}" class="h-7 px-2.5 rounded-full text-[11px] font-bold border inline-flex items-center gap-1.5 transition ${
-            active ? 'bg-indigo-500/15 text-[#5B50E6] dark:text-indigo-300 border-[#5B50E6]' : 'app-surface app-muted'
+          <button type="button" data-task-subj="${k}" class="h-7 px-2.5 rounded-full text-[11px] font-bold border inline-flex items-center gap-1.5 transition ${active ? 'bg-indigo-500/15 text-[#5B50E6] dark:text-indigo-300 border-[#5B50E6]' : 'app-surface app-muted'
           }">
             <span class="w-2 h-2 rounded-full" style="background:${dot}"></span>${st ? esc(st.label) : k}
           </button>`;
@@ -1969,9 +2506,8 @@
 
       document.querySelectorAll('.dl-pill').forEach(btn => {
         const active = state.taskDeadline === btn.dataset.dl;
-        btn.className = `dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition ${
-          active ? 'bg-indigo-500/15 text-[#5B50E6] dark:text-indigo-300 border-[#5B50E6]' : 'app-surface app-muted'
-        }`;
+        btn.className = `dl-pill h-7 px-3 rounded-full text-[11px] font-bold border transition ${active ? 'bg-indigo-500/15 text-[#5B50E6] dark:text-indigo-300 border-[#5B50E6]' : 'app-surface app-muted'
+          }`;
       });
 
       const listCard = document.getElementById('tasksListCard');
@@ -2134,8 +2670,7 @@
         const active = k === state.customizingSubj;
         const st = getSubjectStyle(k);
         return `
-          <button type="button" data-pick-cust-subj="${k}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border inline-flex items-center gap-1.5 transition ${
-            active ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-transparent' : 'app-surface-2 app-muted border-transparent'
+          <button type="button" data-pick-cust-subj="${k}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border inline-flex items-center gap-1.5 transition ${active ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-transparent' : 'app-surface-2 app-muted border-transparent'
           }">
             <span class="w-2 h-2 rounded-full" style="background:${st.color}"></span>${esc(st.label)}
           </button>`;
@@ -2217,7 +2752,7 @@
           osc.start(now + idx * 0.11);
           osc.stop(now + idx * 0.11 + 0.38);
         });
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function fmt24To12(hhmm) {
@@ -2426,9 +2961,9 @@
       const items = ctx.pendingTasks.length > 0
         ? ctx.pendingTasks.slice(0, 3)
         : [
-            { id: 'sample_1', title: 'HP Lab — Exp 5 printout', subject: 'HP', done: false },
-            { id: 'sample_2', title: 'HCI2 — Wireframe critique notes', subject: 'HCI2', done: false }
-          ];
+          { id: 'sample_1', title: 'HP Lab — Exp 5 printout', subject: 'HP', done: false },
+          { id: 'sample_2', title: 'HCI2 — Wireframe critique notes', subject: 'HCI2', done: false }
+        ];
       return `
         <div class="a16-card rounded-[24px] p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
@@ -2963,6 +3498,7 @@
       const fireNotif = e.target.closest('[data-fire-notif]');
       if (fireNotif) {
         triggerHeadsUp(fireNotif.dataset.fireNotif);
+        window.__sendNativeTestNotification?.('TimeTable test', 'Notifications are working.');
         return;
       }
 
@@ -3140,4 +3676,5 @@
   </script>
   <script type="module" src="/src/native-bridge.ts"></script>
 </body>
+
 </html>
