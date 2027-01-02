@@ -1,4 +1,4 @@
-const CACHE = 'timetable-6btma-v2';
+const CACHE = 'timetable-6btma-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './app-logo.png', './vendor/tailwind.css', './vendor/lucide.min.js'];
 
 self.addEventListener('install', (e) => {

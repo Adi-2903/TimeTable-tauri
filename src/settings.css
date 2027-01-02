@@ -1,0 +1,60 @@
+.set-card { border: 1px solid var(--app-border); border-radius: 22px; padding: 16px; }
+.set-card label { display: block; margin-bottom: 10px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--app-muted); }
+.set-card input { width: 100%; height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--app-border); background: var(--app-surface-2); color: var(--app-text); font-size: 16px; font-weight: 700; }
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.theme-card { display: grid; gap: 8px; justify-items: center; padding: 8px 8px 10px; border-radius: 16px; border: 2px solid var(--app-border); font-size: 11px; font-weight: 700; }
+.theme-card i { width: 100%; height: 44px; border-radius: 10px; border: 1px solid rgba(128,128,128,.3); }
+.theme-card.frost i { background: linear-gradient(135deg, #fff, #e6e9f7); }
+.theme-card.paper i { background: linear-gradient(135deg, #FAF3E1, #E7D9BC); }
+.theme-card.amoled i { background: #000; }
+.theme-card.on { border-color: #8B5CF6; }
+.set-card.list { padding: 4px 16px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 0; text-align: left; }
+.set-row + .set-row { border-top: 1px solid var(--app-border); }
+.set-row b { display: block; font-size: 13px; } .set-row small { display: block; font-size: 11px; color: var(--app-muted); }
+.set-row i { font-style: normal; font-size: 20px; color: var(--app-muted); }
+.set-row em { flex: none; position: relative; width: 42px; height: 24px; border-radius: 20px; background: var(--app-border); transition: background .2s; }
+.set-row em::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: translate .2s; }
+.set-row em.on { background: #8B5CF6; } .set-row em.on::after { translate: 18px 0; }
+#view-settings .log-open { background-color: var(--app-surface); }
+.undo { position: absolute; left: 16px; right: 16px; bottom: 76px; z-index: 44; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 16px; background: var(--app-text); color: var(--app-bg); font-size: 13px; font-weight: 600; animation: rise .25s ease-out; }
+.undo button { font-weight: 800; color: #8B5CF6; }
+.empty { display: grid; justify-items: center; gap: 6px; padding: 24px 8px; text-align: center; }
+.empty svg { width: 96px; height: 80px; fill: none; stroke: var(--app-muted); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.empty .tick { stroke: #8B5CF6; stroke-width: 5; stroke-dasharray: 1; animation: tick 2.4s ease-in-out infinite; }
+.empty b { font-size: 16px; } .empty small { font-size: 11px; color: var(--app-muted); }
+.empty button { margin-top: 8px; padding: 10px 18px; border-radius: 30px; background: #8B5CF6; color: #fff; font-size: 13px; font-weight: 700; }
+@keyframes tick { 0% { stroke-dashoffset: 1; } 40%, 100% { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 12px; } }
+/* fixed room for the line and top card, so nothing jumps when they change */
+#thoughtStrip { min-height: 42px; }
+#heroScenarioCard { min-height: 150px; }
+html.still-life *, html.still-life *::before, html.still-life *::after { animation: none !important; }
+/* soft black: dark grey version of AMOLED */
+html.dark.dim, html.dark.dim body, html.dark.dim body .phone-screen { background-color: #121214 !important; }
+html.dark.dim { --app-bg: #121214; --app-surface: #1C1C20; --app-surface-2: #25252B; }
+html.dark.dim body *:has(> .nav-tab), html.dark.dim body *:has(> * > .nav-tab), html.dark.dim #appHeader, html.dark.dim body :has(> header) { background: #121214 !important; }
+.empty img { animation: breathe 4s ease-in-out infinite; }
+@keyframes breathe { 50% { scale: 1.03; } }
+/* background artwork: one piece pinned to the top, one to the bottom, both keep their shape on any screen */
+html.art body .phone-screen { background: url('/bg/frost-top.svg') top center / 100% auto no-repeat, url('/bg/frost-bottom.svg') bottom center / 100% auto no-repeat, var(--app-bg) !important; }
+html.art.theme-paper body .phone-screen { background: url('/bg/paper-top.svg') top center / 100% auto no-repeat, url('/bg/paper-bottom.svg') left 0 bottom 52px / 100% auto no-repeat, repeating-linear-gradient(transparent 0 27px, rgba(122,92,52,.13) 27px 28px), var(--app-bg) !important; }
+html.art.dark body .phone-screen { background: url('/bg/amoled-top.svg') top center / 100% auto no-repeat, url('/bg/amoled-bottom.svg') left 0 bottom 52px / 100% auto no-repeat, #000 !important; }
+html.art.dark.dim body .phone-screen { background: var(--app-bg) !important; }
+html.art.dark #appHeader, html.art.dark body :has(> header) { background: transparent !important; }
+/* let a little of the art show through the cards */
+html.art body .schedule-card:not([style*="background"]), html.art body #view-settings .app-surface, html.art body #view-tasks .app-surface { background-color: color-mix(in srgb, var(--app-surface) 82%, transparent) !important; }
+html.art body #heroScenarioCard.day-off { background: linear-gradient(90deg, rgba(120,16,54,.82) 45%, rgba(120,16,54,0) 85%), #E11D62 url('/bg/weekend.webp') right bottom / cover no-repeat !important; }
+html.art #heroScenarioCard.day-off .daysun { display: none; }
+#todayListTitle { white-space: nowrap; }
+@media (max-width: 340px) { #todayListTitle + * { display: none; } }
+/* header icons stand on their own, no circle around them */
+#appHeader button, #openNotifSettingsBtn, #openSettingsBtn { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.lines-more { border-color: transparent !important; }
+/* classic look: flat and quiet */
+html.classic .fx, html.classic .subject-fx { display: none !important; }
+html.classic body .phone-screen { background: var(--app-bg) !important; }
+html.classic.dark body .phone-screen { background: #000 !important; }
+html.classic body .card-rise, html.classic body .animate-fade { animation: none !important; }
+html.classic body .schedule-card { box-shadow: none !important; }
+#setReminders #notifSettingsBody > * { box-shadow: none; }

@@ -2,7 +2,7 @@
 const ease = 'cubic-bezier(.22, 1, .36, 1)';
 const spring = 'cubic-bezier(.3, 1.25, .45, 1)';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const tabs = ['today', 'week', 'tasks'];
+const tabs = ['today', 'week', 'tasks', 'settings'];
 
 const play = (el: Element | null | undefined, frames: Keyframe[], duration = 280, easing = ease) => {
   if (el && !calm.matches) el.animate(frames, { duration, easing });

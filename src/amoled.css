@@ -1,0 +1,18 @@
+/* AMOLED: true black canvas, layered obsidian cards, soft white text, hairlines instead of glows */
+html.dark { color-scheme: dark; background: #000;
+  --app-bg: #000000; --app-surface: #0F0F13; --app-surface-2: #17171D; --app-border: rgba(255,255,255,.10);
+  --app-text: #EAEAEF; --app-muted: #A1A1AA; --app-subtle: #7D7D86; --card-shadow: none; }
+html.dark body, html.dark body .phone-screen { background-color: #000 !important; background-image: none !important; }
+html.dark body { -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+/* solid cards, no see-through grey over black (that is what smears) */
+html.dark body .app-surface, html.dark body .schedule-card:not([style*="background"]) { background-color: var(--app-surface) !important; border-color: var(--app-border) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important; }
+html.dark body .app-surface-2 { background-color: var(--app-surface-2) !important; }
+html.dark body .animate-sheet { background: var(--app-surface-2) !important; border-color: rgba(255,255,255,.14) !important; }
+html.dark body .schedule-card { box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important; }
+html.dark body :has(> .nav-tab) { background: #000 !important; border-top: 1px solid rgba(255,255,255,.08) !important; }
+html.dark body :has(> header), html.dark #appHeader { background: #000 !important; }
+/* hero: dim the glow so its edges stay true black */
+html.dark #heroScenarioCard { box-shadow: 0 0 0 1px rgba(255,255,255,.10) !important; }
+html.dark #heroScenarioCard .fx { opacity: .75; }
+html.dark #thoughtText, html.dark .lines-sheet span { line-height: 1.5; letter-spacing: .01em; }
+html.dark body *:has(> * > .nav-tab), html.dark body *:has(> .nav-tab) { background: #000 !important; }

@@ -23,6 +23,8 @@ const art: Record<string, [string, string]> = {
 let picked: Record<string, boolean> = {};
 try { picked = JSON.parse(localStorage.getItem('tt_scene') || '{}'); } catch {}
 
+const sceneIsWeekendDay = (scene: string) => scene === 'night' && new Date().getHours() >= 6 && new Date().getHours() < 18;
+
 const hero = document.getElementById('heroScenarioCard');
 let celebrated = '';
 
@@ -30,6 +32,7 @@ function decorate() {
   if (!hero || hero.querySelector('.fx')) return;
   const text = hero.textContent || '';
   const scene = /day complete/i.test(text) ? 'done' : /up first/i.test(text) ? 'dawn' : /weekend/i.test(text) ? 'night' : /lunch break/i.test(text) ? 'lunch' : '';
+  if (!(sceneIsWeekendDay(scene))) hero.classList.remove('day-off');
   if (!scene) return;
   // weekend and day-done scenes follow the clock: sun by day, moon and stars by night
   const hour = new Date().getHours();
@@ -48,6 +51,7 @@ function decorate() {
     const colours = ['#F26044', '#FFD23F', '#34D399', '#6492FF', '#A78BFA'];
     for (let i = 0; i < 36; i++) html += `<i class="bit" style="left:${(i * 41) % 100}%;background:${colours[i % 5]};animation-delay:${(i % 9) * 0.11}s"></i>`;
   }
+  hero.classList.toggle('day-off', sunny && scene === 'night');
   // a warm daytime sky instead of the night card
   if (sunny && scene === 'night') hero.style.background = 'linear-gradient(135deg, #F97316, #E11D62)';
   fx.innerHTML = html + '<button type="button" class="swap" aria-label="Change animation"></button>';

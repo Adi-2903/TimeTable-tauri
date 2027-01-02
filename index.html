@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* paint black before anything else, so AMOLED never flashes white */
+try { for (const k in localStorage) { const v = JSON.parse(localStorage.getItem(k)); if (v && v.theme === 'amoled') { document.documentElement.classList.add('dark'); document.documentElement.style.background = '#000'; } } } catch (e) {}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TimeTable · 6BTMA (F3/A3) — Minimalist Timetable Prototype</title>
@@ -486,6 +488,12 @@
     @keyframes flame { from { transform: skewX(-7deg) scale(.88, .9); } to { transform: skewX(6deg) scale(1.06, 1.14); } }
   </style>
   <style>#statusLiveChip { display: none !important; }</style>
+<style>/* welcome screen, shown for a moment while the app gets ready */
+#boot{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--app-bg,#f6f7fb);color:var(--app-text,#111827);transition:opacity .25s}
+#boot.gone{opacity:0;pointer-events:none}
+#boot img{width:96px;height:96px;border-radius:28px;animation:boot-in .45s cubic-bezier(.3,1.5,.5,1) both}
+#boot b{font:700 24px Georgia,serif;animation:boot-in .45s .08s both}
+@keyframes boot-in{from{opacity:0;transform:translateY(10px) scale(.92)}}</style>
 </head>
 <body class="fullscreen-mode min-h-screen bg-[#F6F7FA] dark:bg-[#000000] text-slate-900 dark:text-slate-100">
 
@@ -660,9 +668,10 @@
               <i data-lucide="bell" class="w-3.5 h-3.5"></i>
               <span id="notifHeaderDot" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#F96945]"></span>
             </button>
-            <button id="openCustomizePickerBtn" type="button" title="Customize subjects & colors" aria-label="Customize subjects" class="w-8 h-8 rounded-full app-surface border flex items-center justify-center app-muted hover:text-indigo-500 active:scale-95 transition">
-              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <button id="openSettingsBtn" data-nav="settings" type="button" title="Settings" aria-label="Settings" class="w-8 h-8 rounded-full app-surface border flex items-center justify-center app-muted hover:text-indigo-500 active:scale-95 transition">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i>
             </button>
+            <button id="openCustomizePickerBtn" type="button" hidden></button>
           </div>
         </header>
 
@@ -670,6 +679,8 @@
         <main id="appScrollArea" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-0.5 pb-5">
 
           <!-- ==================== VIEW 1: TODAY (REFINED EDITORIAL FIRST PAGE) ==================== -->
+          <section id="view-settings" class="view-section hidden animate-fade space-y-3"></section>
+
           <section id="view-today" class="view-section animate-fade space-y-3.5">
 
             <!-- Clean Borderless Tappable Thought Line -->
@@ -1382,6 +1393,7 @@
     // ==============================================
     function renderChrome() {
       document.documentElement.classList.toggle('dark', state.theme === 'amoled');
+      document.documentElement.style.background = '';
       document.documentElement.classList.toggle('theme-paper', state.theme === 'paper');
       window.AndroidBars?.set(getComputedStyle(document.documentElement).getPropertyValue('--app-bg').trim(), state.theme !== 'amoled');
       document.body.classList.toggle('fullscreen-mode', state.fullscreen);
@@ -1395,6 +1407,8 @@
         mainTitle.textContent = 'Week Schedule';
       } else if (state.view === 'tasks') {
         mainTitle.textContent = 'Tasks';
+      } else if (state.view === 'settings') {
+        mainTitle.textContent = 'Settings';
       } else {
         mainTitle.textContent = clk.dateLabel;
       }
@@ -1402,7 +1416,9 @@
       // Batch locked cleanly to F3/A3 · HCI2 (editable via Batch Sheet if needed)
       const greetEl = document.getElementById('headerGreeting');
       if (greetEl) {
-        greetEl.textContent = state.view === 'week' ? 'Hey Adiii · 6BTMA Mon–Fri' : state.view === 'tasks' ? 'Hey Adiii · Assignments' : 'Hey Adiii';
+        let who = 'Adiii';
+        try { who = localStorage.getItem('tt_name') || who; } catch (e) {}
+        greetEl.textContent = `Hey ${who}` + (state.view === 'week' ? ' · 6BTMA Mon–Fri' : state.view === 'tasks' ? ' · Assignments' : '');
       }
       document.getElementById('editBadge').classList.toggle('hidden', !state.editMode);
 
@@ -3101,5 +3117,8 @@
     renderAll();
   </script>
   <script type="module" src="/src/native-bridge.ts"></script>
+<div id="boot" aria-hidden="true"><img src="./app-logo.png" alt=""><b id="bootHi">Hey Adiii</b></div>
+<script>try { var n = localStorage.getItem('tt_name'); if (n) document.getElementById('bootHi').textContent = 'Hey ' + n; } catch (e) {}
+setTimeout(function () { var b = document.getElementById('boot'); if (b) b.remove(); }, 4000);</script>
 </body>
 </html>

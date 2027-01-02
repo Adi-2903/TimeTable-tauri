@@ -4,8 +4,13 @@ import './hero-fx';
 import './lines';
 import './subject-fx';
 import './icon-fx';
+import './changelog';
 import './design.css';
 import './power';
+import './amoled.css';
+import './settings';
+import './inbox';
+import './cats';
 import {
   isPermissionGranted,
   requestPermission,
@@ -37,8 +42,13 @@ async function initNativeNotifications() {
       sendNotification({ title, body, channelId: 'homework_alerts' });
 
     let queue = Promise.resolve();
-    w.__syncReminders = () => {
+    // rescheduling dozens of alarms is slow on phones: wait for taps to settle, skip if nothing changed
+    let lastPlan = '';
+    let later = 0;
+    const sync = () => {
       queue = queue.then(async () => {
+        const plan = JSON.stringify(w.__reminderList?.() ?? []);
+        if (plan === lastPlan) return;
         const old = await pending();
         if (old.length) await cancel(old.map((n) => n.id));
         for (const r of w.__reminderList?.() ?? []) {
@@ -50,8 +60,10 @@ async function initNativeNotifications() {
             schedule: Schedule.at(new Date(r.at), false, true)
           });
         }
+        lastPlan = plan;
       }).catch((e) => console.warn('Reminder sync failed:', e));
     };
+    w.__syncReminders = () => { clearTimeout(later); later = window.setTimeout(sync, 1500); };
 
     // 1. High-priority Before-Class Homework channel with custom gentle_chime.wav
     await createChannel({
