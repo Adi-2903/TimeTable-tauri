@@ -52,8 +52,7 @@ function draw() {
       ${toggle('Auto night', 'AMOLED from 9 pm to 6 am', 'auto', get('tt_auto') === '1')}
       ${toggle('Background art', 'Soft artwork behind the screens', 'art', get('tt_art') !== 'off')}
       ${toggle('Classic look', 'Plain screens without art or scenes', 'classic', get('tt_classic') === '1')}
-      ${toggle('Cat mascot', 'Your cat on the top card', 'cat', get('tt_cat') !== 'off')}
-      ${toggle('Cat movement', 'Off keeps the cat as a still picture', 'catMove', get('tt_catMove') !== 'off')}
+      ${toggle('Cat animation', 'The cat on the Tasks tab', 'catMove', get('tt_catMove') !== 'off')}
       ${toggle('Animations', 'Turn off to save more battery', 'motion', get('tt_motion') !== 'off')}
     </div>
     <div class="set-card app-surface list">
@@ -80,7 +79,6 @@ view.addEventListener('click', (e) => {
   if (act === 'motion') put('tt_motion', get('tt_motion') === 'off' ? '' : 'off');
   if (act === 'auto') { put('tt_auto', get('tt_auto') === '1' ? '' : '1'); put('tt_night', ''); autoNight(); }
   if (act === 'art') put('tt_art', get('tt_art') === 'off' ? '' : 'off');
-  if (act === 'cat') put('tt_cat', get('tt_cat') === 'off' ? '' : 'off');
   if (act === 'catMove') put('tt_catMove', get('tt_catMove') === 'off' ? '' : 'off');
   if (act === 'classic') put('tt_classic', get('tt_classic') === '1' ? '' : '1');
   if (act === 'colours') press('#openCustomizePickerBtn');

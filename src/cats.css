@@ -1,8 +1,4 @@
-.hero-cat { position: absolute; right: 6px; top: 36px; width: 96px; height: 96px; pointer-events: none; }
-html.cat #heroScenarioCard .subject-fx,
-html.cat .fx > *:not(.bit):not(.star) { display: none; }
-html.cat #heroScenarioCard .text-\[22px\] { padding-right: 96px; }
 .cat-cheer { position: absolute; left: 50%; bottom: 90px; width: 150px; margin-left: -75px; z-index: 44; pointer-events: none; animation: cat-hop 1.8s cubic-bezier(.3, 1.4, .5, 1) both; }
 @keyframes cat-hop { 0% { opacity: 0; transform: translateY(80px) scale(.7); } 20% { opacity: 1; transform: translateY(-24px); } 35% { transform: translateY(0); } 50% { transform: translateY(-16px); } 65%, 85% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(30px); } }
-@media (prefers-reduced-motion: reduce) { .cat-cheer { animation-duration: .01s; animation-iteration-count: 1; } }
-html.cat body #heroScenarioCard.day-off { background: linear-gradient(135deg, #F97316, #E11D62) !important; }
+html.cat-still .empty img { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .cat-cheer { display: none; } }

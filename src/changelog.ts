@@ -6,7 +6,7 @@ const log: [string, string, [string, string][]][] = [
     ['New', 'A Settings screen: your name, themes and more'],
     ['New', 'Undo for deleted tasks, and friendlier empty screens'],
     ['New', 'Background art for every theme, and a welcome screen'],
-    ['New', 'A cat mascot with a mood for every part of the day'],
+    ['New', 'A little cat on the Tasks tab that cheers when you finish one'],
     ['New', 'Classic look switch, and a notification list on the bell'],
     ['Better', 'Reminder settings now live inside Settings'],
     ['Fixed', 'Short freeze after changing a setting'],
