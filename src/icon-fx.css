@@ -1,0 +1,6 @@
+.schedule-card > span:first-child svg { animation: icon-float 3.2s ease-in-out infinite; }
+.schedule-card:nth-child(even) > span:first-child svg { animation-delay: -1.6s; }
+.lucide-check { animation: icon-pop .35s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes icon-float { 50% { translate: 0 -3px; } }
+@keyframes icon-pop { from { scale: 0; } }
+@media (prefers-reduced-motion: reduce) { .schedule-card svg, .lucide-check { animation: none !important; } }

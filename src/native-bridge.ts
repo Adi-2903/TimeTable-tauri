@@ -1,4 +1,10 @@
 import './fonts.css';
+import './motion';
+import './hero-fx';
+import './lines';
+import './subject-fx';
+import './icon-fx';
+import './design.css';
 import {
   isPermissionGranted,
   requestPermission,
@@ -122,7 +128,7 @@ async function initNativeNotifications() {
           raw.tasks = tasks;
           localStorage.setItem(key, JSON.stringify(raw));
           window.location.reload();
-        } catch (_) { }
+        } catch (_) {}
       }
     });
 
@@ -137,7 +143,7 @@ initNativeNotifications();
 if (!isTauri && typeof window !== 'undefined') {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => { });
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
   (window as any).__sendNativeTestNotification = async (title: string, body: string) => {

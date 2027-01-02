@@ -1,0 +1,23 @@
+.subject-fx { position: absolute; right: 18px; top: 38px; width: 72px; height: 54px; pointer-events: none; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .65; }
+.subject-fx .flow { stroke-dasharray: 5 7; animation: sfx-flow 1s linear infinite; }
+.subject-fx .flow.back { animation-direction: reverse; }
+.subject-fx .type, .subject-fx .draw { stroke-dasharray: 100; animation: sfx-draw 3.2s ease-in-out infinite both; }
+.subject-fx .t2 { animation-delay: .45s; }
+.subject-fx .t3 { animation-delay: .9s; }
+.subject-fx .blink { fill: #fff; animation: sfx-blink 1.6s ease-in-out infinite; }
+.subject-fx .spin { transform-origin: 48px 36px; animation: sfx-spin 5s linear infinite; }
+.subject-fx .ripple { transform-origin: 50px 38px; animation: sfx-ripple 2s ease-out infinite; }
+.subject-fx .tap { fill: #fff; animation: sfx-tap 2s ease-in-out infinite; }
+.subject-fx .float { animation: sfx-float 2.6s ease-in-out infinite; }
+@keyframes sfx-flow { to { stroke-dashoffset: -12; } }
+@keyframes sfx-draw { 0% { stroke-dashoffset: 100; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+@keyframes sfx-blink { 50% { opacity: .2; } }
+@keyframes sfx-spin { to { transform: rotate(360deg); } }
+@keyframes sfx-ripple { 0%, 30% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes sfx-tap { 0%, 60%, 100% { translate: 4px 4px; } 30% { translate: 0 0; } }
+@keyframes sfx-float { 50% { translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .subject-fx * { animation: none !important; } }
+.subject-fx .up { animation: sfx-up 1.6s ease-in-out infinite; }
+.subject-fx .down { animation: sfx-down 1.6s ease-in-out infinite; }
+@keyframes sfx-up { 0% { translate: 0 6px; opacity: 0; } 40%, 70% { opacity: 1; } 100% { translate: 0 -5px; opacity: 0; } }
+@keyframes sfx-down { 0% { translate: 0 -5px; opacity: 0; } 40%, 70% { opacity: 1; } 100% { translate: 0 6px; opacity: 0; } }

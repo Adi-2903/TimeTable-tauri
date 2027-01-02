@@ -1,0 +1,21 @@
+.fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.fx b, .fx i { position: absolute; display: block; }
+.fx .sun { right: 24px; bottom: 44px; width: 44px; height: 44px; border-radius: 50%; background: #FFD76A; box-shadow: 0 0 28px 10px rgba(255, 215, 106, .55); animation: rise 2.4s cubic-bezier(.22, 1, .36, 1) both; }
+.fx .rays { right: -4px; bottom: 16px; width: 100px; height: 100px; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 235, 170, .45) 0 8deg, transparent 8deg 30deg); -webkit-mask: radial-gradient(circle, transparent 30px, #000 32px, transparent 50px); mask: radial-gradient(circle, transparent 30px, #000 32px, transparent 50px); animation: spin 16s linear infinite, appear 2.4s both; }
+.fx .moon { right: 28px; top: 40px; width: 36px; height: 36px; border-radius: 50%; box-shadow: -9px 7px 0 0 #FDE9A9; animation: bob 4s ease-in-out infinite; }
+.fx .star { width: 4px; height: 4px; border-radius: 50%; background: #fff; animation: twinkle 1.8s ease-in-out infinite; }
+.fx .bit { top: -12px; width: 6px; height: 11px; border-radius: 2px; animation: fall 2.6s ease-in both; }
+@keyframes rise { from { transform: translateY(90px); opacity: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(230px) rotate(540deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx .bit { display: none; } .fx * { animation: none !important; } }
+.fx .bowl { position: absolute; right: 24px; top: 38px; width: 72px; height: 63px; }
+.fx .steam { stroke-dasharray: 14 22; opacity: .85; animation: steam 1.8s linear infinite; }
+.fx .steam.two { animation-delay: -.6s; }
+.fx .steam.three { animation-delay: -1.2s; }
+.fx .dish { transform-origin: 48px 76px; animation: wobble 3.2s ease-in-out infinite; }
+@keyframes steam { to { stroke-dashoffset: -36; } }
+@keyframes wobble { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-6deg); } 84% { transform: rotate(5deg); } 92% { transform: rotate(-2deg); } }
