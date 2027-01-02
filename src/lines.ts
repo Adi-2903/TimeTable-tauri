@@ -117,10 +117,16 @@ let timer = 0, held = false;
 const zone = el?.parentElement;
 zone?.addEventListener('pointerdown', () => { held = false; timer = window.setTimeout(() => { held = true; openPicker(); }, 450); });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => zone?.addEventListener(n, () => clearTimeout(timer)));
+// a visible way into the styles, for anyone who doesn't know about the long press
+const more = document.createElement('span');
+more.className = 'lines-more';
+more.textContent = '▾';
+zone?.appendChild(more);
 zone?.addEventListener('contextmenu', (e) => e.preventDefault());
 zone?.addEventListener('click', (e) => {
   e.stopPropagation();
   if (held) return;
+  if (e.target === more) return openPicker();
   if (saved.mode === 'off' || saved.mode === 'work') return openPicker();
   turn++;
   paint();

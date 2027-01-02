@@ -2760,7 +2760,7 @@
       const animBtn = e.target.closest('[data-anim]');
       if (animBtn) {
         state.progressAnim = animBtn.dataset.anim;
-        state.simMode = 'live_now';
+        
         state.view = 'today';
         renderAll();
         return;

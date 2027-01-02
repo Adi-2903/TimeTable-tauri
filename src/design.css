@@ -87,3 +87,7 @@ html.dark body .app-surface { box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
 body :has(> .nav-tab) { background: color-mix(in srgb, var(--app-surface) 72%, transparent) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 body .animate-sheet { background-color: color-mix(in srgb, var(--app-surface) 90%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
 body .lunch-strip { background: var(--lunch-bg) !important; border-color: var(--lunch-border) !important; }
+
+/* swiping: let the finger drive sideways, and let the slide be the only entrance */
+#appScrollArea { touch-action: pan-y; overflow-x: hidden; }
+.view-section .card-rise { animation: none !important; }

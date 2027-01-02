@@ -5,6 +5,7 @@ import './lines';
 import './subject-fx';
 import './icon-fx';
 import './design.css';
+import './power';
 import {
   isPermissionGranted,
   requestPermission,

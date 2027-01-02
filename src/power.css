@@ -1,0 +1,4 @@
+html.resting *, html.resting *::before, html.resting *::after { animation-play-state: paused !important; }
+/* live blur is costly on phones: use solid surfaces instead */
+body * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body :has(> .nav-tab), body .animate-sheet { background: var(--app-surface) !important; }

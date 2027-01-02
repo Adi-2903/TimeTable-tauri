@@ -13,3 +13,7 @@
 /* bottom bar: thin underline */
 .nav-tab .nav-indicator { top: auto !important; bottom: 1px !important; width: 20px !important; height: 3px !important; border-radius: 3px !important; opacity: 1 !important; background: currentColor !important; }
 .nav-tab[class*="5B50E6"] { color: var(--app-text) !important; }
+.lines-more { flex: none; margin-left: auto; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--app-border); font-size: 11px; color: var(--app-muted); }
+#thoughtText { flex: 0 1 auto; }
+/* demo time buttons belong to the prototype, not the app */
+#scenarioGrid { display: none !important; }
